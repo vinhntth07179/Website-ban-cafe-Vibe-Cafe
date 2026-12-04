@@ -67,7 +67,7 @@
                             <td>${a.description}</td>
                             <td>
                                 <button type="button" class="btn btn-warning btn-sm"
-                                        data-id="${pageContext.request.contextPath}/admin/attributes?action=edit&id=${a.id}"
+                                        data-id="${a.id}"
                                         data-name="<c:out value='${a.name}'/>"
                                         data-desc="<c:out value='${a.description}'/>"
                                         onclick="editAttribute(this)">Sửa</button>

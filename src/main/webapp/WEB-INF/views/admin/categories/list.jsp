@@ -66,7 +66,7 @@
                             <td><span class="badge ${c.status == 'active' ? 'badge-active' : 'badge-inactive'}">${c.status}</span></td>
                             <td>
                                 <button type="button" class="btn btn-warning btn-sm"
-                                        data-id="${pageContext.request.contextPath}/admin/categories?action=edit&id=${c.id}"
+                                        data-id="${c.id}"
                                         data-name="<c:out value='${c.name}'/>"
                                         data-slug="<c:out value='${c.slug}'/>"
                                         data-image="<c:out value='${c.image}'/>"
