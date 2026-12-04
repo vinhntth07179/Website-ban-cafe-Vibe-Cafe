@@ -1,0 +1,48 @@
+<%-- 
+    Document   : form
+    Created on : Dec 4, 2026, 7:59:05 PM
+    Author     : Admin
+--%>
+
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <title>${pageTitle}</title>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/admin.css">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/admin/admin-modules.css">
+    </head>
+    <body>
+        <jsp:include page="/WEB-INF/views/layout/admin-sidebar.jsp" />
+        <div class="main-content">
+            <jsp:include page="/WEB-INF/views/layout/admin-header.jsp" />
+
+            <div class="toolbar">
+                <h2 style="margin:0;">Sửa Danh Mục #${category.id}</h2>
+                <a href="${pageContext.request.contextPath}/admin/categories" class="btn btn-primary">Quay lại danh sách</a>
+            </div>
+
+            <div class="panel-box">
+                <form method="post" action="${pageContext.request.contextPath}/admin/categories">
+                    <input type="hidden" name="id" value="${category.id}">
+                    <div class="form-grid">
+                        <input type="text" name="name" value="<c:out value='${category.name}'/>" placeholder="Tên danh mục" required>
+                        <input type="text" name="slug" value="<c:out value='${category.slug}'/>" placeholder="Slug">
+                        <input type="text" name="image" value="<c:out value='${category.image}'/>" placeholder="URL hình ảnh">
+                        <select name="status">
+                            <option value="active" ${category.status == 'active' ? 'selected' : ''}>active</option>
+                            <option value="inactive" ${category.status == 'inactive' ? 'selected' : ''}>inactive</option>
+                        </select>
+                    </div>
+                    <textarea name="description" rows="3" placeholder="Mô tả danh mục..."><c:out value='${category.description}'/></textarea>
+                    <br><br>
+                    <button type="submit" class="btn btn-success">Cập Nhật Danh Mục</button>
+                </form>
+            </div>
+
+            <jsp:include page="/WEB-INF/views/layout/admin-footer.jsp" />
+        </div>
+    </body>
+</html>

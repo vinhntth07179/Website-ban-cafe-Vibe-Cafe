@@ -60,3 +60,43 @@ body {
     font-size: 13px;
     margin-bottom: 15px;
 }
+
+.auth-extra-links {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -6px;
+    margin-bottom: 16px;
+}
+
+.forgot-link {
+    font-size: 13px;
+    color: #6F4E37;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+    color: #5D4037;
+}
+
+.success-msg {
+    color: #2E7D32;
+    background: #E8F5E9;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.auth-footer-text {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+.auth-footer-text a {
+    color: #6F4E37;
+    font-weight: 600;
+}
