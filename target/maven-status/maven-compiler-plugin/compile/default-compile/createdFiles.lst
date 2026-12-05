@@ -9,6 +9,7 @@ com\vibecafe\dao\InventoryDAO.class
 com\vibecafe\controller\auth\LoginServlet.class
 com\vibecafe\model\User.class
 com\vibecafe\filter\AdminAuthFilter.class
+com\vibecafe\filter\EncodingFilter.class
 com\vibecafe\controller\admin\InventoryServlet.class
 com\vibecafe\model\Product.class
 com\vibecafe\controller\auth\ForgotPasswordServlet.class
@@ -25,6 +26,7 @@ com\vibecafe\controller\admin\OrderServlet.class
 com\vibecafe\model\OrderItem.class
 com\vibecafe\dao\AttributeDAO.class
 com\vibecafe\controller\admin\DashboardServlet.class
+com\vibecafe\dao\DashboardDAO.class
 com\vibecafe\dao\VariantDAO.class
 com\vibecafe\controller\auth\RegisterServlet.class
 com\vibecafe\controller\admin\ProductServlet.class

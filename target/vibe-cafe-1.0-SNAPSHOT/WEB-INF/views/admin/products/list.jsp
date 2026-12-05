@@ -81,17 +81,8 @@
                             <td>${p.origin}</td>
                             <td><span class="badge ${p.status == 'active' ? 'badge-active' : 'badge-inactive'}">${p.status}</span></td>
                             <td>
-                                <button type="button" class="btn btn-warning btn-sm"
-                                        data-id="${p.id}"
-                                        data-name="<c:out value='${p.name}'/>"
-                                        data-slug="<c:out value='${p.slug}'/>"
-                                        data-cat="${p.categoryId}"
-                                        data-brand="${p.brandId}"
-                                        data-origin="<c:out value='${p.origin}'/>"
-                                        data-status="${p.status}"
-                                        data-desc="<c:out value='${p.description}'/>"
-                                        data-featured="${p.featured}"
-                                        onclick="editProduct(this)">Sửa</button>
+                                <a class="btn btn-warning btn-sm"
+                                   href="${pageContext.request.contextPath}/admin/products?action=edit&id=${p.id}">Sửa</a>
                                 <a class="btn btn-danger btn-sm" href="${pageContext.request.contextPath}/admin/products?action=delete&id=${p.id}">Xóa</a>
                             </td>
                         </tr>

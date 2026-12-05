@@ -15,7 +15,20 @@ public class UserServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if ("toggleStatus".equals(req.getParameter("action"))) {
+        String action = req.getParameter("action");
+        if ("edit".equals(action)) {
+            int id = Integer.parseInt(req.getParameter("id"));
+            User editUser = dao.findById(id);
+            if (editUser != null) {
+                req.setAttribute("pageTitle", "Sửa Tài Khoản #" + editUser.getId() + " - Vibe Cafe");
+                req.setAttribute("editUser", editUser);
+                req.getRequestDispatcher("/WEB-INF/views/admin/users/form.jsp").forward(req, resp);
+                return;
+            }
+            resp.sendRedirect(req.getContextPath() + "/admin/users");
+            return;
+        }
+        if ("toggleStatus".equals(action)) {
             dao.toggleStatus(Integer.parseInt(req.getParameter("id")), req.getParameter("status"));
             resp.sendRedirect(req.getContextPath() + "/admin/users");
             return;

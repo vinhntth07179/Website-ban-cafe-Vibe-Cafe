@@ -36,6 +36,24 @@ public class AttributeDAO {
         return list;
     }
 
+    public Attribute findById(int id) {
+        String sql = "SELECT id, name, description FROM attributes WHERE id = ?";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Attribute a = new Attribute();
+                a.setId(rs.getInt("id"));
+                a.setName(rs.getNString("name"));
+                a.setDescription(rs.getNString("description"));
+                return a;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     public boolean insertAttribute(Attribute a) {
         String sql = "INSERT INTO attributes (name, description) VALUES (?, ?)";
         try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {

@@ -13,6 +13,7 @@ public class User {
     private String phone;
     private String status;
     private Timestamp createdAt;
+    private String avatar;
 
     // Constructors, Getters & Setters
     public User() {
@@ -89,4 +90,13 @@ public class User {
     public void setCreatedAt(Timestamp createdAt) {
         this.createdAt = createdAt;
     }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
+    }
+
 }

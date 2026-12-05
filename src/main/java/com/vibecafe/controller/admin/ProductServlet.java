@@ -19,7 +19,22 @@ public class ProductServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if ("delete".equals(req.getParameter("action"))) {
+        String action = req.getParameter("action");
+        if ("edit".equals(action)) {
+            int id = Integer.parseInt(req.getParameter("id"));
+            Product product = productDAO.findById(id);
+            if (product != null) {
+                req.setAttribute("pageTitle", "Sửa Sản Phẩm #" + product.getId() + " - Vibe Cafe");
+                req.setAttribute("product", product);
+                req.setAttribute("categories", categoryDAO.findAll(null, null));
+                req.setAttribute("brands", brandDAO.findAll(null, null));
+                req.getRequestDispatcher("/WEB-INF/views/admin/products/form.jsp").forward(req, resp);
+                return;
+            }
+            resp.sendRedirect(req.getContextPath() + "/admin/products");
+            return;
+        }
+        if ("delete".equals(action)) {
             productDAO.delete(Integer.parseInt(req.getParameter("id")));
             resp.sendRedirect(req.getContextPath() + "/admin/products");
             return;

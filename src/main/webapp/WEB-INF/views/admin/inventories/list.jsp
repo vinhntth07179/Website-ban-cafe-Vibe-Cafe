@@ -54,7 +54,8 @@
                                 </form>
                             </td>
                             <td style="text-align: center; white-space: nowrap;">
-                                <button type="button" class="btn btn-warning btn-sm" onclick="focusStockEdit(this)">Sửa</button>
+                                <a class="btn btn-warning btn-sm"
+                                   href="${pageContext.request.contextPath}/admin/inventories?action=edit&variantId=${inv.variantId}">Sửa</a>
                             </td>
                         </tr>
                     </c:forEach>

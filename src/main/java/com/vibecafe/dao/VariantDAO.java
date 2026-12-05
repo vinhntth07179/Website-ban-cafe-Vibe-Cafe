@@ -43,6 +43,31 @@ public class VariantDAO {
         return list;
     }
 
+    public ProductVariant findById(int id) {
+        String sql = "SELECT pv.*, p.name AS product_name FROM product_variants pv "
+                + "JOIN products p ON pv.product_id = p.id WHERE pv.id = ?";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                ProductVariant v = new ProductVariant();
+                v.setId(rs.getInt("id"));
+                v.setProductId(rs.getInt("product_id"));
+                v.setProductName(rs.getNString("product_name"));
+                v.setSku(rs.getString("sku"));
+                v.setVariantName(rs.getNString("variant_name"));
+                v.setPrice(rs.getBigDecimal("price"));
+                v.setSalePrice(rs.getBigDecimal("sale_price"));
+                v.setWeight(rs.getBigDecimal("weight"));
+                v.setStatus(rs.getString("status"));
+                return v;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     public boolean insert(ProductVariant v) {
         String sql = "INSERT INTO product_variants (product_id, sku, variant_name, price, sale_price, weight, status) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {

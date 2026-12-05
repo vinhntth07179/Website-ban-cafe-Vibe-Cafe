@@ -64,16 +64,8 @@
                             <td>${v.salePrice}</td>
                             <td><span class="badge ${v.status == 'active' ? 'badge-active' : 'badge-inactive'}">${v.status}</span></td>
                             <td>
-                                <button type="button" class="btn btn-warning btn-sm"
-                                        data-id="${v.id}"
-                                        data-prod="${v.productId}"
-                                        data-sku="<c:out value='${v.sku}'/>"
-                                        data-name="<c:out value='${v.variantName}'/>"
-                                        data-price="${v.price}"
-                                        data-sale="${v.salePrice}"
-                                        data-weight="${v.weight}"
-                                        data-status="${v.status}"
-                                        onclick="editVariant(this)">Sửa</button>
+                                <a class="btn btn-warning btn-sm"
+                                   href="${pageContext.request.contextPath}/admin/variants?action=edit&id=${v.id}">Sửa</a>
                                 <a class="btn btn-danger btn-sm" href="${pageContext.request.contextPath}/admin/variants?action=delete&id=${v.id}">Xóa</a>
                             </td>
                         </tr>

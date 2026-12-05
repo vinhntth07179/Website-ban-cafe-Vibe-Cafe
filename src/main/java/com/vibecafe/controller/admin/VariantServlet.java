@@ -18,7 +18,21 @@ public class VariantServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if ("delete".equals(req.getParameter("action"))) {
+        String action = req.getParameter("action");
+        if ("edit".equals(action)) {
+            int id = Integer.parseInt(req.getParameter("id"));
+            ProductVariant variant = variantDAO.findById(id);
+            if (variant != null) {
+                req.setAttribute("pageTitle", "Sửa Biến Thể #" + variant.getId() + " - Vibe Cafe");
+                req.setAttribute("variant", variant);
+                req.setAttribute("products", productDAO.findAll(null, null, null, null));
+                req.getRequestDispatcher("/WEB-INF/views/admin/variants/form.jsp").forward(req, resp);
+                return;
+            }
+            resp.sendRedirect(req.getContextPath() + "/admin/variants");
+            return;
+        }
+        if ("delete".equals(action)) {
             variantDAO.delete(Integer.parseInt(req.getParameter("id")));
             resp.sendRedirect(req.getContextPath() + "/admin/variants");
             return;

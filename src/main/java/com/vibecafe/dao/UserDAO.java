@@ -24,6 +24,7 @@ public class UserDAO {
                 user.setEmail(rs.getString("email"));
                 user.setPhone(rs.getString("phone"));
                 user.setStatus(rs.getString("status"));
+                user.setAvatar(rs.getString("avatar"));
                 return user;
             }
         } catch (SQLException e) {
@@ -95,6 +96,29 @@ public class UserDAO {
             e.printStackTrace();
         }
         return list;
+    }
+
+    public User findById(int id) {
+        String sql = "SELECT u.*, r.name AS role_name FROM users u JOIN roles r ON u.role_id = r.id WHERE u.id = ?";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                User u = new User();
+                u.setId(rs.getInt("id"));
+                u.setRoleId(rs.getInt("role_id"));
+                u.setRoleName(rs.getString("role_name"));
+                u.setFullName(rs.getNString("full_name"));
+                u.setEmail(rs.getString("email"));
+                u.setPhone(rs.getString("phone"));
+                u.setStatus(rs.getString("status"));
+                u.setCreatedAt(rs.getTimestamp("created_at"));
+                return u;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     public boolean updateByAdmin(User u) {
