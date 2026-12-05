@@ -9,6 +9,13 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 
 @WebServlet("/admin/categories")
+
+@MultipartConfig(
+        fileSizeThreshold = 1024 * 1024,
+        maxFileSize = 5 * 1024 * 1024,
+        maxRequestSize = 10 * 1024 * 1024
+)
+
 public class CategoryServlet extends HttpServlet {
 
     private final CategoryDAO dao = new CategoryDAO();
@@ -40,15 +47,50 @@ public class CategoryServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
-        Category c = new Category();
         String idStr = req.getParameter("id");
-        c.setName(req.getParameter("name"));
-        c.setSlug(req.getParameter("slug"));
-        c.setDescription(req.getParameter("description"));
-        c.setImage(req.getParameter("image"));
-        c.setStatus(req.getParameter("status"));
+        String name = req.getParameter("name");
+        String slug = req.getParameter("slug");
+        String description = req.getParameter("description");
+        String status = req.getParameter("status");
+
+        String existingImage = req.getParameter("existingImage");
+        String imagePath = (existingImage != null && !existingImage.isBlank()) ? existingImage : null;
+
+        Part filePart = null;
+        try {
+            filePart = req.getPart("imageFile");
+        } catch (Exception ignored) {
+        }
+
+        if (filePart != null && filePart.getSize() > 0 && filePart.getSubmittedFileName() != null && !filePart.getSubmittedFileName().isBlank()) {
+            String submittedName = Path.of(filePart.getSubmittedFileName()).getFileName().toString();
+            String ext = "";
+            int dot = submittedName.lastIndexOf('.');
+            if (dot >= 0) {
+                ext = submittedName.substring(dot).toLowerCase();
+            }
+            String fileName = "cat-" + System.currentTimeMillis() + ext;
+
+            String uploadDirPath = req.getServletContext().getRealPath("/assets/images");
+            if (uploadDirPath == null) {
+                uploadDirPath = "src/main/webapp/assets/images";
+            }
+            File uploadDir = new File(uploadDirPath);
+            if (!uploadDir.exists()) {
+                uploadDir.mkdirs();
+            }
+            filePart.write(new File(uploadDir, fileName).getAbsolutePath());
+            imagePath = "/assets/images/" + fileName;
+        }
+
+        Category c = new Category();
+        c.setName(name);
+        c.setSlug(slug);
+        c.setDescription(description);
+        c.setImage(imagePath);
+        c.setStatus(status);
 
         if (idStr != null && !idStr.isBlank()) {
             c.setId(Integer.parseInt(idStr));
@@ -56,6 +98,6 @@ public class CategoryServlet extends HttpServlet {
         } else {
             dao.insert(c);
         }
-        resp.sendRedirect(req.getContextPath() + "/admin/categories?msg=saved");
+        resp.sendRedirect(req.getContextPath() + "/admin/categories");
     }
 }
