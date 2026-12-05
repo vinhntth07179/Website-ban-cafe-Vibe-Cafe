@@ -1,5 +1,6 @@
 package com.vibecafe.controller.admin;
 
+import com.vibecafe.dao.DashboardDAO;
 import com.vibecafe.util.DBUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -21,6 +22,8 @@ import java.util.Map;
 @WebServlet("/admin/dashboard")
 public class DashboardServlet extends HttpServlet {
 
+    private final DashboardDAO dashboardDAO = new DashboardDAO();
+    
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         int newOrdersCount = 0;
@@ -85,6 +88,8 @@ public class DashboardServlet extends HttpServlet {
         req.setAttribute("activeProductsCount", activeProductsCount);
         req.setAttribute("lowStockCount", lowStockCount);
         req.setAttribute("recentOrders", recentOrders);
+        req.setAttribute("revenue7DaysMap", dashboardDAO.getLast7DaysRevenue());
+        req.setAttribute("categoryQtyMap", dashboardDAO.getSoldQuantityByCategory());
 
         req.getRequestDispatcher("/WEB-INF/views/admin/dashboard.jsp").forward(req, resp);
     }

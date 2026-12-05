@@ -95,7 +95,8 @@
                                 </form>
                             </td>
                             <td style="text-align: center; white-space: nowrap;">
-                                <button type="button" class="btn btn-warning btn-sm" onclick="focusOrderEdit(this)">Sửa</button>
+                                <a class="btn btn-warning btn-sm"
+                                   href="${pageContext.request.contextPath}/admin/orders?action=edit&id=${o.id}">Sửa</a>
                                 <a class="btn btn-primary btn-sm"
                                    href="${pageContext.request.contextPath}/admin/orders?action=detail&id=${o.id}">
                                     Chi tiết

@@ -15,7 +15,20 @@ public class AttributeServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if ("delete".equals(req.getParameter("action"))) {
+        String action = req.getParameter("action");
+        if ("edit".equals(action)) {
+            int id = Integer.parseInt(req.getParameter("id"));
+            Attribute attribute = dao.findById(id);
+            if (attribute != null) {
+                req.setAttribute("pageTitle", "Sửa Thuộc Tính #" + attribute.getId() + " - Vibe Cafe");
+                req.setAttribute("attribute", attribute);
+                req.getRequestDispatcher("/WEB-INF/views/admin/attributes/form.jsp").forward(req, resp);
+                return;
+            }
+            resp.sendRedirect(req.getContextPath() + "/admin/attributes");
+            return;
+        }
+        if ("delete".equals(action)) {
             dao.deleteAttribute(Integer.parseInt(req.getParameter("id")));
             resp.sendRedirect(req.getContextPath() + "/admin/attributes");
             return;

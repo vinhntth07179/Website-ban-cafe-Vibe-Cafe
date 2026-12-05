@@ -62,14 +62,8 @@
                             <td>${b.logo}</td>
                             <td><span class="badge ${b.status == 'active' ? 'badge-active' : 'badge-inactive'}">${b.status}</span></td>
                             <td>
-                                <button type="button" class="btn btn-warning btn-sm"
-                                        data-id="${b.id}"
-                                        data-name="<c:out value='${b.name}'/>"
-                                        data-slug="<c:out value='${b.slug}'/>"
-                                        data-logo="<c:out value='${b.logo}'/>"
-                                        data-status="${b.status}"
-                                        data-desc="<c:out value='${b.description}'/>"
-                                        onclick="editBrand(this)">Sửa</button>
+                                <a class="btn btn-warning btn-sm"
+                                   href="${pageContext.request.contextPath}/admin/brands?action=edit&id=${b.id}">Sửa</a>
                                 <a class="btn btn-danger btn-sm" href="${pageContext.request.contextPath}/admin/brands?action=delete&id=${b.id}">Xóa</a>
                             </td>
                         </tr>

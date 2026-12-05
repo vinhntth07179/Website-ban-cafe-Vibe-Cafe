@@ -16,16 +16,26 @@ public class CategoryServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getParameter("action");
+        if ("edit".equals(action)) {
+            int id = Integer.parseInt(req.getParameter("id"));
+            Category category = dao.findById(id);
+            if (category != null) {
+                req.setAttribute("pageTitle", "Sửa Danh Mục #" + category.getId() + " - Vibe Cafe");
+                req.setAttribute("category", category);
+                req.getRequestDispatcher("/WEB-INF/views/admin/categories/form.jsp").forward(req, resp);
+                return;
+            }
+            resp.sendRedirect(req.getContextPath() + "/admin/categories");
+            return;
+        }
         if ("delete".equals(action)) {
             int id = Integer.parseInt(req.getParameter("id"));
             boolean ok = dao.deleteIfUnused(id);
             resp.sendRedirect(req.getContextPath() + "/admin/categories?msg=" + (ok ? "deleted" : "in_use"));
             return;
         }
-        String q = req.getParameter("q");
-        String status = req.getParameter("status");
         req.setAttribute("pageTitle", "Quản Lý Danh Mục - Vibe Cafe");
-        req.setAttribute("categories", dao.findAll(q, status));
+        req.setAttribute("categories", dao.findAll(req.getParameter("q"), req.getParameter("status")));
         req.getRequestDispatcher("/WEB-INF/views/admin/categories/list.jsp").forward(req, resp);
     }
 

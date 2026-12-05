@@ -67,13 +67,8 @@
                             <td>${u.roleName}</td>
                             <td><span class="badge ${u.status == 'active' ? 'badge-active' : 'badge-inactive'}">${u.status}</span></td>
                             <td>
-                                <button type="button" class="btn btn-warning btn-sm"
-                                        data-id="${u.id}"
-                                        data-name="<c:out value='${u.fullName}'/>"
-                                        data-email="<c:out value='${u.email}'/>"
-                                        data-phone="<c:out value='${u.phone}'/>"
-                                        data-role="${u.roleId}"
-                                        onclick="editUser(this)">Sửa</button>
+                                <a class="btn btn-warning btn-sm"
+                                   href="${pageContext.request.contextPath}/admin/users?action=edit&id=${u.id}">Sửa</a>
                                 <a class="btn btn-warning btn-sm"
                                    href="${pageContext.request.contextPath}/admin/users?action=toggleStatus&id=${u.id}&status=${u.status}">
                                     ${u.status == 'active' ? 'Khóa' : 'Mở khóa'}

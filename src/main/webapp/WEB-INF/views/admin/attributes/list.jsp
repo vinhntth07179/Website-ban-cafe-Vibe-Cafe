@@ -66,11 +66,8 @@
                             <td>${a.valuesSummary}</td>
                             <td>${a.description}</td>
                             <td>
-                                <button type="button" class="btn btn-warning btn-sm"
-                                        data-id="${a.id}"
-                                        data-name="<c:out value='${a.name}'/>"
-                                        data-desc="<c:out value='${a.description}'/>"
-                                        onclick="editAttribute(this)">Sửa</button>
+                                <a class="btn btn-warning btn-sm"
+                                   href="${pageContext.request.contextPath}/admin/attributes?action=edit&id=${a.id}">Sửa</a>
                                 <a class="btn btn-danger btn-sm" href="${pageContext.request.contextPath}/admin/attributes?action=delete&id=${a.id}">Xóa</a>
                             </td>
                         </tr>

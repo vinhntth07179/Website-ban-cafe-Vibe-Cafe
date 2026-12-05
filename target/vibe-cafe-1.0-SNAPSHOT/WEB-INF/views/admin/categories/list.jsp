@@ -65,14 +65,8 @@
                             <td>${c.image}</td>
                             <td><span class="badge ${c.status == 'active' ? 'badge-active' : 'badge-inactive'}">${c.status}</span></td>
                             <td>
-                                <button type="button" class="btn btn-warning btn-sm"
-                                        data-id="${c.id}"
-                                        data-name="<c:out value='${c.name}'/>"
-                                        data-slug="<c:out value='${c.slug}'/>"
-                                        data-image="<c:out value='${c.image}'/>"
-                                        data-status="${c.status}"
-                                        data-desc="<c:out value='${c.description}'/>"
-                                        onclick="editCategory(this)">Sửa</button>
+                                <a class="btn btn-warning btn-sm"
+                                   href="${pageContext.request.contextPath}/admin/categories?action=edit&id=${c.id}">Sửa</a>
                                 <a class="btn btn-danger btn-sm"
                                    href="${pageContext.request.contextPath}/admin/categories?action=delete&id=${c.id}"
                                    onclick="return confirm('Xóa danh mục này?')">Xóa</a>

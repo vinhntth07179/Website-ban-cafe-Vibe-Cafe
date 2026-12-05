@@ -11,9 +11,11 @@ D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\model\Payment.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\admin\VariantServlet.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\admin\CategoryServlet.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\admin\UserServlet.java
+D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\dao\DashboardDAO.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\auth\RegisterServlet.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\admin\AttributeServlet.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\model\Product.java
+D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\filter\EncodingFilter.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\model\OrderItem.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\admin\DashboardServlet.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\auth\LogoutServlet.java

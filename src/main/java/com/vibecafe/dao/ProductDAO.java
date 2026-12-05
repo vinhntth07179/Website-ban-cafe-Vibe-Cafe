@@ -69,6 +69,36 @@ public class ProductDAO {
         return list;
     }
 
+    public Product findById(int id) {
+        String sql = "SELECT p.*, c.name AS category_name, b.name AS brand_name "
+                + "FROM products p "
+                + "JOIN categories c ON p.category_id = c.id "
+                + "LEFT JOIN brands b ON p.brand_id = b.id WHERE p.id = ?";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Product p = new Product();
+                p.setId(rs.getInt("id"));
+                p.setCategoryId(rs.getInt("category_id"));
+                p.setCategoryName(rs.getNString("category_name"));
+                int bid = rs.getInt("brand_id");
+                p.setBrandId(rs.wasNull() ? null : bid);
+                p.setBrandName(rs.getNString("brand_name"));
+                p.setName(rs.getNString("name"));
+                p.setSlug(rs.getString("slug"));
+                p.setDescription(rs.getNString("description"));
+                p.setOrigin(rs.getNString("origin"));
+                p.setStatus(rs.getString("status"));
+                p.setFeatured(rs.getBoolean("is_featured"));
+                return p;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     public boolean insert(Product p) {
         String sql = "INSERT INTO products (category_id, brand_id, name, slug, description, origin, status, is_featured) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {

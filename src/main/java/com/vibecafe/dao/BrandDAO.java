@@ -46,6 +46,27 @@ public class BrandDAO {
         return list;
     }
 
+    public Brand findById(int id) {
+        String sql = "SELECT * FROM brands WHERE id = ?";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Brand b = new Brand();
+                b.setId(rs.getInt("id"));
+                b.setName(rs.getNString("name"));
+                b.setSlug(rs.getString("slug"));
+                b.setDescription(rs.getNString("description"));
+                b.setLogo(rs.getString("logo"));
+                b.setStatus(rs.getString("status"));
+                return b;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     public boolean insert(Brand b) {
         String sql = "INSERT INTO brands (name, slug, description, logo, status) VALUES (?, ?, ?, ?, ?)";
         try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {

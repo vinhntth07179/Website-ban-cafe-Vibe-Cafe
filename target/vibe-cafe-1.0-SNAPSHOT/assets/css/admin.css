@@ -186,3 +186,82 @@ body {
 .sidebar ul li a.logout-link:hover .nav-icon {
     fill: #FECACA;
 }
+
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-profile-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar,
+.user-avatar-fallback {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #D7CCC8;
+    flex-shrink: 0;
+}
+
+.user-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EFEBE9;
+    color: #6F4E37;
+}
+
+.user-avatar-fallback svg {
+    width: 20px;
+    height: 20px;
+    fill: #6F4E37;
+}
+
+.user-info-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.user-greeting {
+    color: #3E2723;
+}
+
+.user-role-badge {
+    background: #EFEBE9;
+    color: #6F4E37;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.topbar-logout {
+    color: #6F4E37;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.topbar-logout:hover {
+    text-decoration: underline;
+    color: #3E2723;
+}

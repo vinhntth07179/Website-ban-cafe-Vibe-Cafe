@@ -15,7 +15,20 @@ public class BrandServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if ("delete".equals(req.getParameter("action"))) {
+        String action = req.getParameter("action");
+        if ("edit".equals(action)) {
+            int id = Integer.parseInt(req.getParameter("id"));
+            Brand brand = dao.findById(id);
+            if (brand != null) {
+                req.setAttribute("pageTitle", "Sửa Thương Hiệu #" + brand.getId() + " - Vibe Cafe");
+                req.setAttribute("brand", brand);
+                req.getRequestDispatcher("/WEB-INF/views/admin/brands/form.jsp").forward(req, resp);
+                return;
+            }
+            resp.sendRedirect(req.getContextPath() + "/admin/brands");
+            return;
+        }
+        if ("delete".equals(action)) {
             dao.delete(Integer.parseInt(req.getParameter("id")));
             resp.sendRedirect(req.getContextPath() + "/admin/brands");
             return;

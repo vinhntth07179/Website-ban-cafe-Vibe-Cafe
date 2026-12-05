@@ -16,6 +16,21 @@ public class OrderServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getParameter("action");
+        if ("edit".equals(action)) {
+            String idParam = req.getParameter("id");
+            if (idParam != null && !idParam.isBlank()) {
+                int orderId = Integer.parseInt(idParam);
+                Order order = dao.findById(orderId);
+                if (order != null) {
+                    req.setAttribute("pageTitle", "Sửa Đơn Hàng " + order.getOrderCode() + " - Vibe Cafe");
+                    req.setAttribute("order", order);
+                    req.getRequestDispatcher("/WEB-INF/views/admin/orders/form.jsp").forward(req, resp);
+                    return;
+                }
+            }
+            resp.sendRedirect(req.getContextPath() + "/admin/orders");
+            return;
+        }
         if ("detail".equals(action)) {
             String idParam = req.getParameter("id");
             if (idParam != null && !idParam.isBlank()) {
@@ -33,7 +48,6 @@ public class OrderServlet extends HttpServlet {
             resp.sendRedirect(req.getContextPath() + "/admin/orders");
             return;
         }
-
         req.setAttribute("pageTitle", "Quản Lý Đơn Hàng - Vibe Cafe");
         req.setAttribute("orders", dao.findAll(
                 req.getParameter("q"), req.getParameter("orderStatus"), req.getParameter("paymentStatus")));
