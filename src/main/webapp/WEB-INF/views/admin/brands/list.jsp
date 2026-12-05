@@ -33,17 +33,25 @@
 
             <div class="panel-box">
                 <h3>Thêm Thương Hiệu Mới</h3>
-                <form method="post" action="${pageContext.request.contextPath}/admin/brands">
-                    <div class="form-grid">
+                <form method="post" action="${pageContext.request.contextPath}/admin/brands" enctype="multipart/form-data">
+                    <div class="form-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: center;">
                         <input type="text" name="name" placeholder="Tên thương hiệu" required>
                         <input type="text" name="slug" placeholder="Slug">
-                        <input type="text" name="logo" placeholder="URL Logo thương hiệu">
+
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <input type="file" id="addBrandLogoFile" name="logoFile" accept="image/*"
+                                   onchange="previewBrandImg(this, 'addBrandPreview')">
+                            <img id="addBrandPreview" src="" alt="Logo preview"
+                                 style="display:none; width:40px; height:40px; object-fit:contain; border-radius:6px; border:1px solid #d7ccc8; background:#fff;">
+                        </div>
+
                         <select name="status">
                             <option value="active">active</option>
                             <option value="inactive">inactive</option>
                         </select>
                     </div>
-                    <input type="text" name="description" placeholder="Mô tả thương hiệu">
+                    <br>
+                    <textarea name="description" rows="3" placeholder="Mô tả thương hiệu..."></textarea>
                     <br><br>
                     <button type="submit" class="btn btn-success">Thêm Thương Hiệu</button>
                 </form>
@@ -59,7 +67,21 @@
                             <td>${b.id}</td>
                             <td><strong>${b.name}</strong></td>
                             <td>${b.slug}</td>
-                            <td>${b.logo}</td>
+                            <td>
+                                <c:choose>
+                                    <c:when test="${not empty b.logo}">
+                                        <c:set var="logoSrc" value="${b.logo}" />
+                                        <c:if test="${not logoSrc.startsWith('http')}">
+                                            <c:set var="logoSrc" value="${pageContext.request.contextPath}${b.logo}" />
+                                        </c:if>
+                                        <img src="${logoSrc}" alt="<c:out value='${b.name}'/>"
+                                             style="width:52px; height:52px; object-fit:contain; border-radius:6px; border:1px solid #e0d6d0; background:#fff; padding:2px; display:block;">
+                                    </c:when>
+                                    <c:otherwise>
+                                        <span style="color:#8d6e63; font-size:12px;">Chưa có logo</span>
+                                    </c:otherwise>
+                                </c:choose>
+                            </td>
                             <td><span class="badge ${b.status == 'active' ? 'badge-active' : 'badge-inactive'}">${b.status}</span></td>
                             <td>
                                 <a class="btn btn-warning btn-sm"
@@ -72,6 +94,7 @@
             </table>
             <jsp:include page="/WEB-INF/views/layout/admin-footer.jsp" />
         </div>
+
         <script>
             function editBrand(btn) {
                 document.getElementById('brandId').value = btn.dataset.id;
@@ -81,6 +104,20 @@
                 document.getElementById('brandStatus').value = btn.dataset.status;
                 document.getElementById('brandDesc').value = btn.dataset.desc;
                 document.getElementById('brandName').scrollIntoView({behavior: 'smooth'});
+            }
+        </script>
+
+        <script>
+            function previewBrandImg(input, previewId) {
+                const img = document.getElementById(previewId);
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        img.src = e.target.result;
+                        img.style.display = 'block';
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
             }
         </script>
     </body>
