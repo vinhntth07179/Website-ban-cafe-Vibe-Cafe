@@ -3,6 +3,7 @@ package com.vibecafe.controller.admin;
 import com.vibecafe.dao.CategoryDAO;
 import com.vibecafe.model.Category;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
