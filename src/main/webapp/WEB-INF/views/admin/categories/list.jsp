@@ -33,24 +33,18 @@
 
             <div class="panel-box">
                 <h3>Thêm / Cập Nhật Danh Mục</h3>
-                <form method="post" action="${pageContext.request.contextPath}/admin/categories" enctype="multipart/form-data">
-                    <div class="form-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: center;">
-                        <input type="text" name="name" placeholder="Tên danh mục (VD: Cà phê rang xay)" required>
-                        <input type="text" name="slug" placeholder="Slug (VD: ca-phe-rang-xay)">
-
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <input type="file" id="addCatImageFile" name="imageFile" accept="image/*" onchange="previewImg(this, 'addCatPreview')">
-                            <img id="addCatPreview" src="" alt="Preview"
-                                 style="display:none; width:40px; height:40px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8;">
-                        </div>
-
-                        <select name="status">
+                <form method="post" action="${pageContext.request.contextPath}/admin/categories">
+                    <input type="hidden" name="id" id="catId">
+                    <div class="form-grid">
+                        <input type="text" name="name" id="catName" placeholder="Tên danh mục (VD: Cà phê rang xay)" required>
+                        <input type="text" name="slug" id="catSlug" placeholder="Slug (VD: ca-phe-rang-xay)">
+                        <input type="text" name="image" id="catImage" placeholder="URL hình ảnh">
+                        <select name="status" id="catStatus">
                             <option value="active">active</option>
                             <option value="inactive">inactive</option>
                         </select>
                     </div>
-                    <br>
-                    <textarea name="description" rows="3" placeholder="Mô tả danh mục..."></textarea>
+                    <textarea name="description" id="catDesc" rows="2" placeholder="Mô tả danh mục..."></textarea>
                     <br><br>
                     <button type="submit" class="btn btn-success">Lưu Danh Mục</button>
                 </form>
@@ -68,21 +62,7 @@
                             <td>${c.id}</td>
                             <td><strong>${c.name}</strong></td>
                             <td>${c.slug}</td>
-                            <td>
-                                <c:choose>
-                                    <c:when test="${not empty c.image}">
-                                        <c:set var="imgSrc" value="${c.image}" />
-                                        <c:if test="${not imgSrc.startsWith('http')}">
-                                            <c:set var="imgSrc" value="${pageContext.request.contextPath}${c.image}" />
-                                        </c:if>
-                                        <img src="${imgSrc}" alt="<c:out value='${c.name}'/>"
-                                             style="width:52px; height:52px; object-fit:cover; border-radius:6px; border:1px solid #e0d6d0; display:block;">
-                                    </c:when>
-                                    <c:otherwise>
-                                        <span style="color:#8d6e63; font-size:12px;">Chưa có ảnh</span>
-                                    </c:otherwise>
-                                </c:choose>
-                            </td>
+                            <td>${c.image}</td>
                             <td><span class="badge ${c.status == 'active' ? 'badge-active' : 'badge-inactive'}">${c.status}</span></td>
                             <td>
                                 <a class="btn btn-warning btn-sm"
