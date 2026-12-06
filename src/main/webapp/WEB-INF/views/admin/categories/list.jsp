@@ -59,15 +59,31 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>ID</th><th>Tên danh mục</th><th>Slug</th><th>Hình ảnh</th><th>Trạng thái</th><th>Thao tác</th>
+                        <th>ID</th>
+                        <th>Tên danh mục</th>
+                        <th>Slug</th>
+                        <th>Mô tả</th>
+                        <th>Hình ảnh</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
                     <c:forEach var="c" items="${categories}">
                         <tr>
                             <td>${c.id}</td>
-                            <td><strong>${c.name}</strong></td>
-                            <td>${c.slug}</td>
+                            <td><strong><c:out value="${c.name}"/></strong></td>
+                            <td><c:out value="${c.slug}"/></td>
+                            <td style="max-width: 260px; color: #5d4037;">
+                                <c:choose>
+                                    <c:when test="${not empty c.description}">
+                                        <c:out value="${c.description}"/>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <span style="color: #9e9e9e; font-style: italic;">Chưa có mô tả</span>
+                                    </c:otherwise>
+                                </c:choose>
+                            </td>
                             <td>
                                 <c:choose>
                                     <c:when test="${not empty c.image}">
@@ -83,13 +99,17 @@
                                     </c:otherwise>
                                 </c:choose>
                             </td>
-                            <td><span class="badge ${c.status == 'active' ? 'badge-active' : 'badge-inactive'}">${c.status}</span></td>
                             <td>
+                                <span class="badge ${c.status == 'active' ? 'badge-active' : 'badge-inactive'}">
+                                    ${c.status}
+                                </span>
+                            </td>
+                            <td class="action-cell">
                                 <a class="btn btn-warning btn-sm"
                                    href="${pageContext.request.contextPath}/admin/categories?action=edit&id=${c.id}">Sửa</a>
                                 <a class="btn btn-danger btn-sm"
                                    href="${pageContext.request.contextPath}/admin/categories?action=delete&id=${c.id}"
-                                   onclick="return confirm('Xóa danh mục này?')">Xóa</a>
+                                   onclick="return confirm('Xóa danh mục này?');">Xóa</a>
                             </td>
                         </tr>
                     </c:forEach>
