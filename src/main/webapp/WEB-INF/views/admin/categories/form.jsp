@@ -42,7 +42,7 @@
                                  src="${not empty editImgSrc ? editImgSrc : ''}"
                                  alt="Ảnh danh mục"
                                  style="${empty editImgSrc ? 'display:none;' : ''} width:44px; height:44px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8;">
-                            <input type="file" name="imageFile" accept="image/*" onchange="previewImg(this, 'editCatPreview')">
+                            <input type="file" name="imageFile" accept="image/*" onchange="previewCatImg(this, 'editCatPreview')">
                         </div>
 
                         <select name="status">
@@ -62,7 +62,7 @@
         </div>
 
         <script>
-            function previewImg(input, previewId) {
+            function previewCatImg(input, previewId) {
                 const img = document.getElementById(previewId);
                 if (input.files && input.files[0]) {
                     const reader = new FileReader();

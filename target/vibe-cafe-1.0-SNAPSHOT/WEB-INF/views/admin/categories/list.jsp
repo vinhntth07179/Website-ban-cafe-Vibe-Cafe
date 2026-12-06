@@ -39,7 +39,7 @@
                         <input type="text" name="slug" placeholder="Slug (VD: ca-phe-rang-xay)">
 
                         <div style="display:flex; align-items:center; gap:8px;">
-                            <input type="file" id="addCatImageFile" name="imageFile" accept="image/*" onchange="previewImg(this, 'addCatPreview')">
+                            <input type="file" id="addCatImageFile" name="imageFile" accept="image/*" onchange="previewCatImg(this, 'addCatPreview')">
                             <img id="addCatPreview" src="" alt="Preview"
                                  style="display:none; width:40px; height:40px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8;">
                         </div>
@@ -126,6 +126,20 @@
                 document.getElementById('catStatus').value = btn.dataset.status;
                 document.getElementById('catDesc').value = btn.dataset.desc;
                 document.getElementById('catName').scrollIntoView({behavior: 'smooth'});
+            }
+        </script>
+
+        <script>
+            function previewCatImg(input, previewId) {
+                const img = document.getElementById(previewId);
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        img.src = e.target.result;
+                        img.style.display = 'block';
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
             }
         </script>
     </body>
