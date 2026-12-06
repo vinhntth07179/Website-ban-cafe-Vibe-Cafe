@@ -12,56 +12,65 @@ public class ProductDAO {
     public List<Product> findAll(String q, String categoryId, String brandId, String status) {
         List<Product> list = new ArrayList<>();
         StringBuilder sql = new StringBuilder(
-                "SELECT p.*, c.name AS category_name, b.name AS brand_name "
+                "SELECT p.id, p.category_id, p.brand_id, p.name, p.slug, p.description, "
+                + "       p.origin, p.status, p.is_featured, p.created_at, "
+                + "       c.name AS category_name, b.name AS brand_name, pi.image_url "
                 + "FROM products p "
-                + "JOIN categories c ON p.category_id = c.id "
-                + "LEFT JOIN brands b ON p.brand_id = b.id WHERE 1=1"
+                + "LEFT JOIN categories c ON p.category_id = c.id "
+                + "LEFT JOIN brands b ON p.brand_id = b.id "
+                + "OUTER APPLY ("
+                + "    SELECT TOP 1 image_url "
+                + "    FROM product_images "
+                + "    WHERE product_id = p.id "
+                + "    ORDER BY is_primary DESC, sort_order ASC, id DESC"
+                + ") pi "
+                + "WHERE 1=1 "
         );
+
+        List<Object> params = new ArrayList<>();
         if (q != null && !q.isBlank()) {
-            sql.append(" AND p.name LIKE ?");
+            sql.append("AND (p.name LIKE ? OR p.slug LIKE ? OR p.origin LIKE ?) ");
+            String kw = "%" + q.trim() + "%";
+            params.add(kw);
+            params.add(kw);
+            params.add(kw);
         }
-        if (categoryId != null && !categoryId.isBlank() && !"all".equals(categoryId)) {
-            sql.append(" AND p.category_id = ?");
+        if (categoryId != null && !categoryId.isBlank()) {
+            sql.append("AND p.category_id = ? ");
+            params.add(Integer.parseInt(categoryId.trim()));
         }
-        if (brandId != null && !brandId.isBlank() && !"all".equals(brandId)) {
-            sql.append(" AND p.brand_id = ?");
+        if (brandId != null && !brandId.isBlank()) {
+            sql.append("AND p.brand_id = ? ");
+            params.add(Integer.parseInt(brandId.trim()));
         }
-        if (status != null && !status.isBlank() && !"all".equals(status)) {
-            sql.append(" AND p.status = ?");
+        if (status != null && !status.isBlank()) {
+            sql.append("AND p.status = ? ");
+            params.add(status.trim());
         }
-        sql.append(" ORDER BY p.id DESC");
+        sql.append("ORDER BY p.id DESC");
 
         try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql.toString())) {
-            int idx = 1;
-            if (q != null && !q.isBlank()) {
-                ps.setNString(idx++, "%" + q.trim() + "%");
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
             }
-            if (categoryId != null && !categoryId.isBlank() && !"all".equals(categoryId)) {
-                ps.setInt(idx++, Integer.parseInt(categoryId));
-            }
-            if (brandId != null && !brandId.isBlank() && !"all".equals(brandId)) {
-                ps.setInt(idx++, Integer.parseInt(brandId));
-            }
-            if (status != null && !status.isBlank() && !"all".equals(status)) {
-                ps.setString(idx++, status);
-            }
-
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                Product p = new Product();
-                p.setId(rs.getInt("id"));
-                p.setCategoryId(rs.getInt("category_id"));
-                p.setCategoryName(rs.getNString("category_name"));
-                int bid = rs.getInt("brand_id");
-                p.setBrandId(rs.wasNull() ? null : bid);
-                p.setBrandName(rs.getNString("brand_name"));
-                p.setName(rs.getNString("name"));
-                p.setSlug(rs.getString("slug"));
-                p.setDescription(rs.getNString("description"));
-                p.setOrigin(rs.getNString("origin"));
-                p.setStatus(rs.getString("status"));
-                p.setFeatured(rs.getBoolean("is_featured"));
-                list.add(p);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Product p = new Product();
+                    p.setId(rs.getInt("id"));
+                    p.setCategoryId(rs.getInt("category_id"));
+                    int bId = rs.getInt("brand_id");
+                    p.setBrandId(rs.wasNull() ? null : bId);
+                    p.setName(rs.getNString("name"));
+                    p.setSlug(rs.getString("slug"));
+                    p.setDescription(rs.getNString("description"));
+                    p.setOrigin(rs.getNString("origin"));
+                    p.setStatus(rs.getString("status"));
+                    p.setFeatured(rs.getBoolean("is_featured"));
+                    p.setCategoryName(rs.getNString("category_name"));
+                    p.setBrandName(rs.getNString("brand_name"));
+                    p.setImageUrl(rs.getString("image_url"));
+                    list.add(p);
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -70,33 +79,65 @@ public class ProductDAO {
     }
 
     public Product findById(int id) {
-        String sql = "SELECT p.*, c.name AS category_name, b.name AS brand_name "
+        String sql = "SELECT p.id, p.category_id, p.brand_id, p.name, p.slug, p.description, "
+                + "       p.origin, p.status, p.is_featured, "
+                + "       c.name AS category_name, b.name AS brand_name, pi.image_url "
                 + "FROM products p "
-                + "JOIN categories c ON p.category_id = c.id "
-                + "LEFT JOIN brands b ON p.brand_id = b.id WHERE p.id = ?";
+                + "LEFT JOIN categories c ON p.category_id = c.id "
+                + "LEFT JOIN brands b ON p.brand_id = b.id "
+                + "OUTER APPLY ("
+                + "    SELECT TOP 1 image_url "
+                + "    FROM product_images "
+                + "    WHERE product_id = p.id "
+                + "    ORDER BY is_primary DESC, sort_order ASC, id DESC"
+                + ") pi "
+                + "WHERE p.id = ?";
         try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                Product p = new Product();
-                p.setId(rs.getInt("id"));
-                p.setCategoryId(rs.getInt("category_id"));
-                p.setCategoryName(rs.getNString("category_name"));
-                int bid = rs.getInt("brand_id");
-                p.setBrandId(rs.wasNull() ? null : bid);
-                p.setBrandName(rs.getNString("brand_name"));
-                p.setName(rs.getNString("name"));
-                p.setSlug(rs.getString("slug"));
-                p.setDescription(rs.getNString("description"));
-                p.setOrigin(rs.getNString("origin"));
-                p.setStatus(rs.getString("status"));
-                p.setFeatured(rs.getBoolean("is_featured"));
-                return p;
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Product p = new Product();
+                    p.setId(rs.getInt("id"));
+                    p.setCategoryId(rs.getInt("category_id"));
+                    int bId = rs.getInt("brand_id");
+                    p.setBrandId(rs.wasNull() ? null : bId);
+                    p.setName(rs.getNString("name"));
+                    p.setSlug(rs.getString("slug"));
+                    p.setDescription(rs.getNString("description"));
+                    p.setOrigin(rs.getNString("origin"));
+                    p.setStatus(rs.getString("status"));
+                    p.setFeatured(rs.getBoolean("is_featured"));
+                    p.setCategoryName(rs.getNString("category_name"));
+                    p.setBrandName(rs.getNString("brand_name"));
+                    p.setImageUrl(rs.getString("image_url"));
+                    return p;
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public void savePrimaryImage(int productId, String imageUrl) {
+        if (imageUrl == null || imageUrl.isBlank()) {
+            return;
+        }
+        String resetSql = "UPDATE product_images SET is_primary = 0 WHERE product_id = ?";
+        String insertSql = "INSERT INTO product_images (product_id, image_url, is_primary, sort_order) VALUES (?, ?, 1, 0)";
+        try (Connection conn = DBUtil.getConnection()) {
+            try (PreparedStatement psReset = conn.prepareStatement(resetSql)) {
+                psReset.setInt(1, productId);
+                psReset.executeUpdate();
+            }
+            try (PreparedStatement psInsert = conn.prepareStatement(insertSql)) {
+                psInsert.setInt(1, productId);
+                psInsert.setNString(2, imageUrl);
+                psInsert.executeUpdate();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     public boolean insert(Product p) {

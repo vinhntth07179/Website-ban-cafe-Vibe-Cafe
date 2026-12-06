@@ -13,6 +13,7 @@ public class Product {
     private String origin;
     private String status;
     private boolean featured;
+    private String imageUrl;
 
     public int getId() {
         return id;
@@ -101,4 +102,13 @@ public class Product {
     public void setFeatured(boolean featured) {
         this.featured = featured;
     }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
 }

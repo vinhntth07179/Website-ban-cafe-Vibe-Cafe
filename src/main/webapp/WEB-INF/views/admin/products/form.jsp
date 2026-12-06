@@ -25,8 +25,10 @@
             </div>
 
             <div class="panel-box">
-                <form method="post" action="${pageContext.request.contextPath}/admin/products">
+                <form method="post" action="${pageContext.request.contextPath}/admin/products" enctype="multipart/form-data">
                     <input type="hidden" name="id" value="${product.id}">
+                    <input type="hidden" name="existingImage" value="<c:out value='${product.imageUrl}'/>">
+
                     <div class="form-grid">
                         <input type="text" name="name" value="<c:out value='${product.name}'/>" placeholder="Tên sản phẩm" required>
                         <input type="text" name="slug" value="<c:out value='${product.slug}'/>" placeholder="Slug">
@@ -47,6 +49,20 @@
                             <option value="inactive" ${product.status == 'inactive' ? 'selected' : ''}>inactive</option>
                         </select>
                     </div>
+
+                    <br>
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <c:set var="editPImgSrc" value="${product.imageUrl}" />
+                        <c:if test="${not empty editPImgSrc and not editPImgSrc.startsWith('http')}">
+                            <c:set var="editPImgSrc" value="${pageContext.request.contextPath}${product.imageUrl}" />
+                        </c:if>
+                        <img id="editProdPreview"
+                             src="${not empty editPImgSrc ? editPImgSrc : ''}"
+                             alt="Ảnh sản phẩm"
+                             style="${empty editPImgSrc ? 'display:none;' : ''} width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8;">
+                        <input type="file" name="imageFile" accept="image/*" onchange="previewProdImg(this, 'editProdPreview')">
+                    </div>
+
                     <textarea name="description" rows="3" placeholder="Mô tả sản phẩm..."><c:out value='${product.description}'/></textarea>
                     <br><label><input type="checkbox" name="featured" ${product.featured ? 'checked' : ''}> Sản phẩm nổi bật</label><br><br>
                     <button type="submit" class="btn btn-success">Cập Nhật Sản Phẩm</button>
@@ -55,5 +71,19 @@
 
             <jsp:include page="/WEB-INF/views/layout/admin-footer.jsp" />
         </div>
+
+        <script>
+            function previewProdImg(input, previewId) {
+                const img = document.getElementById(previewId);
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        img.src = e.target.result;
+                        img.style.display = 'block';
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+        </script>
     </body>
 </html>
