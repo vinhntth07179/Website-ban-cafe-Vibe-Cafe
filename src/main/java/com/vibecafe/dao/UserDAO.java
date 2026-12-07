@@ -157,3 +157,101 @@ public class UserDAO {
         }
     }
 }
+
+    public boolean existsByEmail(String email) {
+    String sql = "SELECT 1 FROM Users WHERE Email = ?";
+    try (Connection conn = DBUtil.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setString(1, email);
+        try (ResultSet rs = ps.executeQuery()) {
+            return rs.next();
+        }
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
+}
+
+public void saveOtp(String email, String otp, LocalDateTime expiry) {
+    String sql = "UPDATE Users SET OtpCode = ?, OtpExpiry = ? WHERE Email = ?";
+    try (Connection conn = DBUtil.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setString(1, otp);
+        ps.setTimestamp(2, Timestamp.valueOf(expiry));
+        ps.setString(3, email);
+        ps.executeUpdate();
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
+}
+
+public boolean verifyOtp(String email, String otp) {
+    String sql = "SELECT 1 FROM Users WHERE Email = ? AND OtpCode = ? AND OtpExpiry >= GETDATE()";
+    try (Connection conn = DBUtil.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setString(1, email);
+        ps.setString(2, otp);
+        try (ResultSet rs = ps.executeQuery()) {
+            return rs.next();
+        }
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
+}
+
+public void updatePasswordByEmail(String email, String newPassword) {
+    String sql = "UPDATE Users SET Password = ? WHERE Email = ?";
+    try (Connection conn = DBUtil.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setString(1, newPassword); // Nên hash BCrypt/SHA-256 đồng bộ với LoginServlet hiện có
+        ps.setString(2, email);
+        ps.executeUpdate();
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
+}
+
+public void clearOtp(String email) {
+    String sql = "UPDATE Users SET OtpCode = NULL, OtpExpiry = NULL WHERE Email = ?";
+    try (Connection conn = DBUtil.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setString(1, email);
+        ps.executeUpdate();
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
+}
+
+public List<User> searchCustomers(String keyword) {
+    List<User> list = new ArrayList<>();
+    StringBuilder sql = new StringBuilder(
+        "SELECT * FROM Users WHERE RoleId = 0 "
+    );
+    if (keyword != null && !keyword.trim().isEmpty()) {
+        sql.append("AND (FullName LIKE ? OR Email LIKE ? OR Phone LIKE ?) ");
+    }
+    sql.append("ORDER BY Id DESC");
+
+    try (Connection conn = DBUtil.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            String kw = "%" + keyword.trim() + "%";
+            ps.setString(1, kw);
+            ps.setString(2, kw);
+            ps.setString(3, kw);
+        }
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                User u = new User();
+                u.setId(rs.getInt("Id"));
+                u.setFullName(rs.getString("FullName"));
+                u.setEmail(rs.getString("Email"));
+                u.setPhone(rs.getString("Phone"));
+                u.setAddress(rs.getString("Address"));
+                list.add(u);
+            }
+        }
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
+    return list;
+} 
