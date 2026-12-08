@@ -30,7 +30,19 @@
                     <div class="form-grid">
                         <input type="text" name="name" value="<c:out value='${category.name}'/>" placeholder="Tên danh mục" required>
                         <input type="text" name="slug" value="<c:out value='${category.slug}'/>" placeholder="Slug">
-                        <input type="text" name="image" value="<c:out value='${category.image}'/>" placeholder="URL hình ảnh">
+
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <c:set var="editImgSrc" value="${category.image}" />
+                            <c:if test="${not empty editImgSrc and not editImgSrc.startsWith('http')}">
+                                <c:set var="editImgSrc" value="${pageContext.request.contextPath}${category.image}" />
+                            </c:if>
+                            <img id="editCatPreview"
+                                 src="${not empty editImgSrc ? editImgSrc : ''}"
+                                 alt="Ảnh danh mục"
+                                 style="${empty editImgSrc ? 'display:none;' : ''} width:44px; height:44px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8;">
+                            <input type="file" name="imageFile" accept="image/*" onchange="previewCatImg(this, 'editCatPreview')">
+                        </div>
+
                         <select name="status">
                             <option value="active" ${category.status == 'active' ? 'selected' : ''}>active</option>
                             <option value="inactive" ${category.status == 'inactive' ? 'selected' : ''}>inactive</option>
@@ -44,5 +56,20 @@
 
             <jsp:include page="/WEB-INF/views/layout/admin-footer.jsp" />
         </div>
+
+        <script>
+            function previewCatImg(input, previewId) {
+                const img = document.getElementById(previewId);
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        img.src = e.target.result;
+                        img.style.display = 'block';
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+        </script>
+
     </body>
 </html>

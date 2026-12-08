@@ -133,8 +133,7 @@
                     <span class="vibe-role-tag">${sessionScope.USER_SESSION.roleName}</span>
                 </div>
             </div>
-
-            <a href="${pageContext.request.contextPath}/logout" class="vibe-logout-btn">Đăng xuất</a>
+                
         </c:if>
     </div>
 </header>

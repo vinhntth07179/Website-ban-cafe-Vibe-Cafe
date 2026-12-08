@@ -15,31 +15,185 @@
         <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/admin.css">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/admin/admin-modules.css">
         <style>
-            .charts-grid {
-                display: grid;
-                grid-template-columns: 1.6fr 1fr;
-                gap: 20px;
-                margin-bottom: 24px;
+            .main-content .page-heading {
+                margin: 0 0 6px 0 !important;
+                font-size: 28px !important;
+                font-weight: 700 !important;
+                color: #2c1e18 !important;
             }
-            .chart-card {
-                background: #fff;
-                padding: 20px;
-                border-radius: 8px;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+            .main-content .page-subtitle {
+                margin: 0 0 22px 0 !important;
+                font-size: 14px !important;
+                color: #6d5d53 !important;
             }
-            .chart-card h3 {
-                margin: 0 0 14px 0;
-                font-size: 16px;
-                color: #2c1e18;
+
+            .main-content .stats-grid {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 18px !important;
+                margin-bottom: 24px !important;
             }
-            .chart-canvas-wrap {
-                position: relative;
-                height: 270px;
-                width: 100%;
+
+            .main-content .stat-card {
+                background: #ffffff !important;
+                padding: 20px 22px !important;
+                border-radius: 10px !important;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+                border-left: 4px solid #6F4E37 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                gap: 10px !important;
+                min-width: 0 !important;
             }
-            @media (max-width: 992px) {
-                .charts-grid {
-                    grid-template-columns: 1fr;
+
+            .main-content .stat-label {
+                font-size: 14px !important;
+                font-weight: 600 !important;
+                color: #5d4037 !important;
+                line-height: 1.4 !important;
+            }
+
+            .main-content .stat-value {
+                font-size: 26px !important;
+                font-weight: 700 !important;
+                color: #2c1e18 !important;
+                line-height: 1.2 !important;
+            }
+
+            .main-content .stat-value.text-green {
+                color: #2e7d32 !important;
+            }
+
+            .main-content .stat-value.text-blue {
+                color: #1565c0 !important;
+            }
+
+            .main-content .stat-value.text-orange {
+                color: #ef6c00 !important;
+            }
+
+            .main-content .charts-grid {
+                display: grid !important;
+                grid-template-columns: 1.6fr 1fr !important;
+                gap: 20px !important;
+                margin-bottom: 24px !important;
+            }
+
+            .main-content .chart-card {
+                background: #ffffff !important;
+                padding: 20px !important;
+                border-radius: 10px !important;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+                min-width: 0 !important;
+            }
+
+            .main-content .chart-card h3 {
+                margin: 0 0 14px 0 !important;
+                font-size: 16px !important;
+                font-weight: 700 !important;
+                color: #2c1e18 !important;
+            }
+
+            .main-content .chart-canvas-wrap {
+                position: relative !important;
+                height: 270px !important;
+                width: 100% !important;
+            }
+
+            .main-content .panel-box {
+                background: #ffffff !important;
+                padding: 20px !important;
+                border-radius: 10px !important;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+                margin-bottom: 24px !important;
+            }
+
+            .main-content .panel-header {
+                display: flex !important;
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                margin-bottom: 16px !important;
+                gap: 12px !important;
+            }
+
+            .main-content .panel-header h3 {
+                margin: 0 !important;
+                font-size: 17px !important;
+                font-weight: 700 !important;
+                color: #2c1e18 !important;
+            }
+
+            .main-content .data-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+
+            .main-content .data-table th {
+                background-color: #4e342e !important;
+                color: #ffffff !important;
+                text-align: left !important;
+                padding: 12px 14px !important;
+                font-size: 13px !important;
+                font-weight: 600 !important;
+            }
+
+            .main-content .data-table td {
+                padding: 12px 14px !important;
+                border-bottom: 1px solid #eee6e2 !important;
+                font-size: 14px !important;
+                color: #3e2723 !important;
+            }
+
+            .main-content .badge {
+                display: inline-block !important;
+                padding: 3px 10px !important;
+                border-radius: 12px !important;
+                font-size: 12px !important;
+                font-weight: 600 !important;
+            }
+
+            .main-content .badge-active {
+                background-color: #e8f5e9 !important;
+                color: #2e7d32 !important;
+            }
+
+            .main-content .btn {
+                display: inline-block !important;
+                padding: 7px 14px !important;
+                border-radius: 6px !important;
+                text-decoration: none !important;
+                font-size: 13px !important;
+                font-weight: 600 !important;
+                border: none !important;
+                cursor: pointer !important;
+                white-space: nowrap !important;
+            }
+
+            .main-content .btn-primary {
+                background-color: #6F4E37 !important;
+                color: #ffffff !important;
+            }
+
+            .main-content .btn-sm {
+                padding: 6px 12px !important;
+                font-size: 12px !important;
+            }
+
+            @media (max-width: 1100px) {
+                .main-content .stats-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                }
+                .main-content .charts-grid {
+                    grid-template-columns: 1fr !important;
+                }
+            }
+
+            @media (max-width: 600px) {
+                .main-content .stats-grid {
+                    grid-template-columns: 1fr !important;
                 }
             }
         </style>
@@ -52,7 +206,6 @@
             <h1 class="page-heading">Dashboard Thống Kê</h1>
             <p class="page-subtitle">Chào mừng bạn trở lại với trang quản trị Vibe Cafe!</p>
 
-            <%-- Khu vực 4 thẻ thống kê hiện có --%>
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Đơn Hàng Mới (Pending)</div>
@@ -74,7 +227,6 @@
                 </div>
             </div>
 
-            <%-- Khu vực 2 biểu đồ thống kê --%>
             <div class="charts-grid">
                 <div class="chart-card">
                     <h3>Doanh Thu 7 Ngày Gần Nhất (VNĐ)</h3>
@@ -90,7 +242,6 @@
                 </div>
             </div>
 
-            <%-- Bảng Đơn Hàng Gần Đây hiện có --%>
             <div class="panel-box">
                 <div class="panel-header">
                     <h3>Đơn Hàng Gần Đây</h3>
