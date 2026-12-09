@@ -156,4 +156,41 @@ public class UserDAO {
             return false;
         }
     }
+
+    private int resolveRoleId(Connection conn, String roleName) throws SQLException {
+        String targetRole = (roleName != null && !roleName.isBlank()) ? roleName.trim().toUpperCase() : "CUSTOMER";
+        String sql = "SELECT id FROM roles WHERE UPPER(name) = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, targetRole);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("id");
+                }
+            }
+        }
+        try (PreparedStatement psFallback = conn.prepareStatement("SELECT TOP 1 id FROM roles WHERE name = 'CUSTOMER'"); ResultSet rsFallback = psFallback.executeQuery()) {
+            if (rsFallback.next()) {
+                return rsFallback.getInt("id");
+            }
+        }
+        throw new SQLException("Không tìm thấy vai trò hợp lệ trong bảng roles.");
+    }
+
+    public Integer findRoleIdByName(String roleName) {
+        if (roleName == null || roleName.isBlank()) {
+            return null;
+        }
+        String sql = "SELECT TOP 1 id FROM roles WHERE UPPER(name) = UPPER(?)";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, roleName.trim());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("id");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }

@@ -22,10 +22,10 @@
             <div class="toolbar">
                 <form method="get" action="${pageContext.request.contextPath}/admin/users">
                     <input type="text" name="q" value="${param.q}" placeholder="Tên, email, SĐT...">
-                    <select name="roleId">
-                        <option value="all">Tất cả vai trò</option>
-                        <option value="1" ${param.roleId == '1' ? 'selected' : ''}>ADMIN</option>
-                        <option value="2" ${param.roleId == '2' ? 'selected' : ''}>CUSTOMER</option>
+                    <select name="roleName">
+                        <option value="CUSTOMER" ${user.roleName == 'CUSTOMER' ? 'selected' : ''}>CUSTOMER</option>
+                        <option value="STAFF" ${user.roleName == 'STAFF' ? 'selected' : ''}>STAFF</option>
+                        <option value="ADMIN" ${user.roleName == 'ADMIN' ? 'selected' : ''}>ADMIN</option>
                     </select>
                     <select name="status">
                         <option value="all">Tất cả trạng thái</option>
@@ -45,8 +45,9 @@
                         <input type="text" name="phone" placeholder="Số điện thoại">
                         <input type="password" name="password" placeholder="Mật khẩu" required>
                         <select name="roleId">
-                            <option value="2">CUSTOMER</option>
-                            <option value="1">ADMIN</option>
+                            <option value="CUSTOMER">CUSTOMER</option>
+                            <option value="STAFF">STAFF</option>
+                            <option value="ADMIN">ADMIN</option>
                         </select>
                     </div>
                     <button type="submit" class="btn btn-success">Tạo Tài Khoản</button>

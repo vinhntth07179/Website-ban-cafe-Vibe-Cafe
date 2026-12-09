@@ -32,9 +32,10 @@
                         <input type="email" name="email" value="<c:out value='${editUser.email}'/>" placeholder="Email" required>
                         <input type="text" name="phone" value="<c:out value='${editUser.phone}'/>" placeholder="Số điện thoại">
                         <input type="password" name="password" placeholder="Mật khẩu mới (để trống nếu giữ cũ)">
-                        <select name="roleId">
-                            <option value="2" ${editUser.roleId == 2 ? 'selected' : ''}>CUSTOMER</option>
-                            <option value="1" ${editUser.roleId == 1 ? 'selected' : ''}>ADMIN</option>
+                        <select name="roleName">
+                            <option value="CUSTOMER" ${user.roleName == 'CUSTOMER' ? 'selected' : ''}>CUSTOMER</option>
+                            <option value="STAFF" ${user.roleName == 'STAFF' ? 'selected' : ''}>STAFF</option>
+                            <option value="ADMIN" ${user.roleName == 'ADMIN' ? 'selected' : ''}>ADMIN</option>
                         </select>
                     </div>
                     <button type="submit" class="btn btn-success">Cập Nhật Tài Khoản</button>
