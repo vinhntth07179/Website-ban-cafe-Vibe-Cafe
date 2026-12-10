@@ -28,7 +28,7 @@
             <form action="${pageContext.request.contextPath}/login" method="post">
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required placeholder="admin@vibecafe.com">
+                    <input type="email" id="email" name="email" required placeholder="name@example.com">
                 </div>
                 <div class="form-group">
                     <label for="password">Mật Khẩu</label>

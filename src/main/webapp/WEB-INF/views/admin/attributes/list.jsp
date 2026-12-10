@@ -27,7 +27,7 @@
             </div>
 
             <div class="panel-box">
-                <h3>Thêm Thuộc Tính Mới (Khối lượng, Mức độ rang, Đóng gói...)</h3>
+                <h3>Thêm Thuộc Tính (Khối lượng, Mức độ rang, Đóng gói...)</h3>
                 <form method="post" action="${pageContext.request.contextPath}/admin/attributes">
                     <input type="hidden" name="formType" value="addAttr">
                     <div class="form-grid">

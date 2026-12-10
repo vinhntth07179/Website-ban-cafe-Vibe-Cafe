@@ -39,7 +39,7 @@
             </div>
 
             <div class="panel-box">
-                <h3>Thêm Sản Phẩm Mới</h3>
+                <h3>Thêm Sản Phẩm</h3>
                 <form method="post" action="${pageContext.request.contextPath}/admin/products" enctype="multipart/form-data">
                     <div class="form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: center;">
                         <input type="text" name="name" placeholder="Tên sản phẩm (VD: Arabica Cầu Đất)" required>

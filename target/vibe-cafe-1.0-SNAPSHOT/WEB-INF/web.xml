@@ -29,6 +29,15 @@
         <url-pattern>/admin/*</url-pattern>
     </filter-mapping>
 
+    <filter>
+        <filter-name>StaffAuthFilter</filter-name>
+        <filter-class>com.vibecafe.filter.StaffAuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>StaffAuthFilter</filter-name>
+        <url-pattern>/staff/*</url-pattern>
+    </filter-mapping>
+
     <!-- Cấu hình Session timeout (phút) -->
     <session-config>
         <session-timeout>60</session-timeout>

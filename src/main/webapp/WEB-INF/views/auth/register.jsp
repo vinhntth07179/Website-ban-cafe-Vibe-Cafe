@@ -32,7 +32,7 @@
                 </div>
                 <div class="form-group">
                     <label for="phone">Số điện thoại</label>
-                    <input type="text" id="phone" name="phone" placeholder="0901234567">
+                    <input type="text" id="phone" name="phone" placeholder="0912345678">
                 </div>
                 <div class="form-group">
                     <label for="password">Mật khẩu</label>

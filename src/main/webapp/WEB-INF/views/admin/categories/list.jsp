@@ -32,7 +32,7 @@
             </div>
 
             <div class="panel-box">
-                <h3>Thêm / Cập Nhật Danh Mục</h3>
+                <h3>Thêm Danh Mục</h3>
                 <form method="post" action="${pageContext.request.contextPath}/admin/categories" enctype="multipart/form-data">
                     <div class="form-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: center;">
                         <input type="text" name="name" placeholder="Tên danh mục (VD: Cà phê rang xay)" required>

@@ -32,7 +32,7 @@
             </div>
 
             <div class="panel-box">
-                <h3>Thêm Thương Hiệu Mới</h3>
+                <h3>Thêm Thương Hiệu</h3>
                 <form method="post" action="${pageContext.request.contextPath}/admin/brands" enctype="multipart/form-data">
                     <div class="form-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: center;">
                         <input type="text" name="name" placeholder="Tên thương hiệu" required>

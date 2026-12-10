@@ -21,15 +21,25 @@ public class StaffAuthFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse resp = (HttpServletResponse) response;
         HttpSession session = req.getSession(false);
+        User user = null;
+        if (session != null) {
+            Object obj = session.getAttribute("user");
+            if (obj == null) {
+                obj = session.getAttribute("USER_SESSION");
+            }
+            if (obj instanceof User) {
+                user = (User) obj;
+            }
+        }
 
-        User user = (session != null) ? (User) session.getAttribute("user") : null;
         if (user == null) {
             resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
-        if (user.getRoleId() != 1) {
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN, "Tai khoan khong co quyen Nhan vien (role = 1).");
+        String role = user.getRoleName() != null ? user.getRoleName().trim().toUpperCase() : "";
+        if (!"STAFF".equals(role) && !"ADMIN".equals(role)) {
+            resp.sendError(HttpServletResponse.SC_FORBIDDEN, "Không có quyền truy cập khu vực nhân viên.");
             return;
         }
 

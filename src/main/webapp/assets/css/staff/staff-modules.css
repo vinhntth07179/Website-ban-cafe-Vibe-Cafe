@@ -1,0 +1,222 @@
+.staff-heading {
+    margin: 0 0 6px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #2C1E18;
+}
+
+.staff-subtitle {
+    margin: 0 0 22px 0;
+    font-size: 14px;
+    color: #6D5D53;
+}
+
+/* Thẻ thống kê */
+.staff-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.staff-stat-card {
+    background: #FFFFFF;
+    padding: 20px 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid #6F4E37;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.staff-stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5D4037;
+}
+
+.staff-stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2C1E18;
+    line-height: 1.2;
+}
+
+.staff-stat-value.text-orange {
+    color: #EF6C00;
+}
+
+.staff-stat-value.text-green {
+    color: #2E7D32;
+}
+
+/* Khối panel & thanh công cụ */
+.panel-box {
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.panel-header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #2C1E18;
+}
+
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.filter-bar input[type="text"],
+.filter-bar input[type="search"],
+.filter-bar select {
+    padding: 8px 12px;
+    border: 1px solid #D7CCC8;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #2C1E18;
+    background-color: #FFFFFF;
+}
+
+/* Bảng dữ liệu */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    background-color: #4E342E;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #EEE6E2;
+    font-size: 14px;
+    color: #3E2723;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background-color: #FCF9F6;
+}
+
+.action-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+/* Badge trạng thái */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: lowercase;
+}
+
+.badge-pending {
+    background-color: #FFF3E0;
+    color: #E65100;
+}
+
+.badge-active,
+.badge-confirmed,
+.badge-completed,
+.badge-paid {
+    background-color: #E8F5E9;
+    color: #2E7D32;
+}
+
+.badge-inactive,
+.badge-cancelled,
+.badge-unpaid {
+    background-color: #FFEBEE;
+    color: #C62828;
+}
+
+/* Nút bấm */
+.btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+    opacity: 0.92;
+}
+
+.btn-primary {
+    background-color: #6F4E37;
+    color: #FFFFFF;
+}
+
+.btn-success {
+    background-color: #2E7D32;
+    color: #FFFFFF;
+}
+
+.btn-warning {
+    background-color: #EF6C00;
+    color: #FFFFFF;
+}
+
+.btn-danger {
+    background-color: #C62828;
+    color: #FFFFFF;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .staff-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

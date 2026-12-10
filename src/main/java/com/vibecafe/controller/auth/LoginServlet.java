@@ -26,12 +26,17 @@ public class LoginServlet extends HttpServlet {
         User user = userDAO.login(email, password);
 
         if (user != null) {
-            HttpSession session = req.getSession();
+            String role = (user.getRoleName() != null) ? user.getRoleName().trim().toUpperCase() : "CUSTOMER";
+            HttpSession session = req.getSession(true);
             session.setAttribute("USER_SESSION", user);
-            if ("ADMIN".equalsIgnoreCase(user.getRoleName())) {
-                resp.sendRedirect(req.getContextPath() + "/admin/dashboard");
+
+            String ctx = req.getContextPath();
+            if ("ADMIN".equals(role)) {
+                resp.sendRedirect(ctx + "/admin/dashboard");
+            } else if ("STAFF".equals(role)) {
+                resp.sendRedirect(ctx + "/staff/dashboard");
             } else {
-                resp.sendRedirect(req.getContextPath() + "/home");
+                resp.sendRedirect(ctx + "/home");
             }
         } else {
             req.setAttribute("error", "Email hoặc mật khẩu không đúng!");
