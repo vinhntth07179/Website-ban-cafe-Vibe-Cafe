@@ -23,7 +23,7 @@ import java.util.Map;
 public class DashboardServlet extends HttpServlet {
 
     private final DashboardDAO dashboardDAO = new DashboardDAO();
-    
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         int newOrdersCount = 0;
@@ -82,6 +82,36 @@ public class DashboardServlet extends HttpServlet {
             req.setAttribute("dbError", "Không thể tải dữ liệu thống kê từ VibeCafeDB.");
         }
 
+        String period = req.getParameter("period");
+        String fromDateStr = req.getParameter("fromDate");
+        String toDateStr = req.getParameter("toDate");
+        Integer month = parseIntOrNull(req.getParameter("month"));
+        Integer year = parseIntOrNull(req.getParameter("year"));
+
+        java.sql.Date fromDate = null;
+        java.sql.Date toDate = null;
+
+        if ("month".equals(period)) {
+            fromDateStr = null;
+            toDateStr = null;
+            if (year == null) {
+                year = java.time.LocalDate.now().getYear();
+            }
+        } else if ("year".equals(period)) {
+            fromDateStr = null;
+            toDateStr = null;
+            month = null;
+        } else {
+            month = null;
+            year = null;
+            if (fromDateStr != null && !fromDateStr.isBlank()) {
+                fromDate = java.sql.Date.valueOf(fromDateStr.trim());
+            }
+            if (toDateStr != null && !toDateStr.isBlank()) {
+                toDate = java.sql.Date.valueOf(toDateStr.trim());
+            }
+        }
+
         req.setAttribute("pageTitle", "Tổng Quan - Vibe Cafe Admin");
         req.setAttribute("newOrdersCount", newOrdersCount);
         req.setAttribute("todayRevenue", todayRevenue);
@@ -92,5 +122,37 @@ public class DashboardServlet extends HttpServlet {
         req.setAttribute("categoryQtyMap", dashboardDAO.getSoldQuantityByCategory());
 
         req.getRequestDispatcher("/WEB-INF/views/admin/dashboard.jsp").forward(req, resp);
+    }
+
+    private Integer parseIntOrNull(String raw) {
+        if (raw == null || raw.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            return Integer.parseInt(raw.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private void appendDateFilters(StringBuilder sql, List<Object> params,
+            java.sql.Date fromDate, java.sql.Date toDate,
+            Integer month, Integer year) {
+        if (fromDate != null) {
+            sql.append(" AND CAST(o.created_at AS DATE) >= ? ");
+            params.add(fromDate);
+        }
+        if (toDate != null) {
+            sql.append(" AND CAST(o.created_at AS DATE) <= ? ");
+            params.add(toDate);
+        }
+        if (month != null) {
+            sql.append(" AND MONTH(o.created_at) = ? ");
+            params.add(month);
+        }
+        if (year != null) {
+            sql.append(" AND YEAR(o.created_at) = ? ");
+            params.add(year);
+        }
     }
 }

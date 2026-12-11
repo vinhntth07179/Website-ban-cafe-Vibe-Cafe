@@ -242,6 +242,91 @@
                 </div>
             </div>
 
+            <style>
+                .admin-filter-bar {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 10px 12px;
+                    align-items: flex-end;
+                    padding: 14px 16px;
+                    margin-bottom: 18px;
+                    background: #ffffff;
+                    border: 1px solid #e8ded6;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 12px rgba(62, 39, 35, 0.05);
+                }
+                .filter-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                }
+                .filter-group label {
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: #4e342e;
+                }
+                .filter-group input,
+                .filter-group select {
+                    padding: 7px 11px;
+                    border: 1px solid #d7ccc8;
+                    border-radius: 6px;
+                    font-size: 13px;
+                    color: #2c1e18;
+                    background: #faf6f2;
+                }
+                .filter-actions {
+                    display: flex;
+                    gap: 8px;
+                    align-items: center;
+                }
+            </style>
+
+            <form method="get" action="${pageContext.request.contextPath}/admin/dashboard" class="admin-filter-bar">
+                <div class="filter-group">
+                    <label for="filterMode">Kiểu lọc</label>
+                    <select id="filterMode" name="period">
+                        <option value="range" ${param.period == 'range' ? 'selected' : ''}>Khoảng thời gian</option>
+                        <option value="month" ${param.period == 'month' ? 'selected' : ''}>Theo tháng</option>
+                        <option value="year" ${param.period == 'year' ? 'selected' : ''}>Theo năm</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="fromDate">Từ ngày</label>
+                    <input type="date" id="fromDate" name="fromDate" value="<c:out value='${param.fromDate}'/>">
+                </div>
+
+                <div class="filter-group">
+                    <label for="toDate">Đến ngày</label>
+                    <input type="date" id="toDate" name="toDate" value="<c:out value='${param.toDate}'/>">
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterMonth">Tháng</label>
+                    <select id="filterMonth" name="month">
+                        <option value="">-- Tất cả tháng --</option>
+                        <c:forEach var="m" begin="1" end="12">
+                            <option value="${m}" ${param.month == m ? 'selected' : ''}>Tháng ${m}</option>
+                        </c:forEach>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterYear">Năm</label>
+                    <select id="filterYear" name="year">
+                        <option value="">-- Tất cả năm --</option>
+                        <c:forEach var="y" begin="2026" end="2036">
+                            <option value="${y}" ${param.year == y ? 'selected' : ''}>${y}</option>
+                        </c:forEach>
+                    </select>
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="btn btn-primary btn-sm">Lọc thống kê</button>
+                    <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn btn-warning btn-sm">Đặt lại</a>
+                </div>
+            </form>
+
             <div class="panel-box">
                 <div class="panel-header">
                     <h3>Đơn Hàng Gần Đây</h3>
@@ -280,7 +365,7 @@
         <script>
             const revLabels = [
             <c:forEach var="entry" items="${revenue7DaysMap}" varStatus="st">
-    "<c:out value='${entry.key}'/>"<c:if test="${!st.last}">,</c:if>
+            "<c:out value='${entry.key}'/>"<c:if test="${!st.last}">,</c:if>
             </c:forEach>
             ];
             const revValues = [
@@ -291,7 +376,7 @@
 
             const catLabels = [
             <c:forEach var="entry" items="${categoryQtyMap}" varStatus="st">
-    "<c:out value='${entry.key}'/>"<c:if test="${!st.last}">,</c:if>
+            "<c:out value='${entry.key}'/>"<c:if test="${!st.last}">,</c:if>
             </c:forEach>
             ];
             const catValues = [
@@ -353,5 +438,35 @@
                 }
             });
         </script>
+
+        <script>
+            (function () {
+                const periodSelect = document.getElementById('filterMode');
+                const fromInput = document.getElementById('fromDate');
+                const toInput = document.getElementById('toDate');
+                const monthSelect = document.getElementById('filterMonth');
+                const yearSelect = document.getElementById('filterYear');
+
+                function syncFilterInputs() {
+                    const mode = periodSelect ? periodSelect.value : 'range';
+                    if (fromInput && toInput && monthSelect && yearSelect) {
+                        const isRange = mode === 'range';
+                        const isMonth = mode === 'month';
+                        const isYear = mode === 'year';
+
+                        fromInput.disabled = !isRange;
+                        toInput.disabled = !isRange;
+                        monthSelect.disabled = !isMonth;
+                        yearSelect.disabled = !(isMonth || isYear);
+                    }
+                }
+
+                if (periodSelect) {
+                    periodSelect.addEventListener('change', syncFilterInputs);
+                    syncFilterInputs();
+                }
+            })();
+        </script>
+
     </body>
 </html>
