@@ -2,7 +2,6 @@ D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\admin\Pr
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\admin\BrandServlet.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\dao\UserDAO.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\dao\VariantDAO.java
-D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\model\Inventory.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\model\Category.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\model\Order.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\model\StaffOrderDTO.java
@@ -22,12 +21,10 @@ D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\filter\EncodingFilt
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\model\OrderItem.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\admin\DashboardServlet.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\auth\LogoutServlet.java
-D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\controller\admin\InventoryServlet.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\dao\ProductDAO.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\dao\BrandDAO.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\filter\StaffAuthFilter.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\model\Attribute.java
-D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\dao\InventoryDAO.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\dao\CategoryDAO.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\dao\StaffOrderDAO.java
 D:\Website sells coffee\vibe-cafe\src\main\java\com\vibecafe\dao\OrderDAO.java

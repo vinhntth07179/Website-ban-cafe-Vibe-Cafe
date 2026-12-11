@@ -78,16 +78,16 @@ public class BrandServlet extends HttpServlet {
             }
             String fileName = "brand-" + System.currentTimeMillis() + ext;
 
-            String uploadDirPath = req.getServletContext().getRealPath("/assets/images");
+            String uploadDirPath = req.getServletContext().getRealPath("/assets/images/brands");
             if (uploadDirPath == null) {
-                uploadDirPath = "src/main/webapp/assets/images";
+                uploadDirPath = "src/main/webapp/assets/images/brands";
             }
             File uploadDir = new File(uploadDirPath);
             if (!uploadDir.exists()) {
                 uploadDir.mkdirs();
             }
             filePart.write(new File(uploadDir, fileName).getAbsolutePath());
-            logoPath = "/assets/images/" + fileName;
+            logoPath = "/assets/images/brands/" + fileName;
         }
 
         Brand b = new Brand();

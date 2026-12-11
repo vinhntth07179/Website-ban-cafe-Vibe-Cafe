@@ -39,7 +39,7 @@
                         <input type="text" name="slug" placeholder="Slug (VD: ca-phe-rang-xay)">
 
                         <div style="display:flex; align-items:center; gap:8px;">
-                            <input type="file" id="addCatImageFile" name="imageFile" accept="image/*" onchange="previewCatImg(this, 'addCatPreview')">
+                            <input type="file" id="addCatImageFile" name="imageFile" accept="image/*" onchange="previewImg(this, 'addCatPreview')">
                             <img id="addCatPreview" src="" alt="Preview"
                                  style="display:none; width:40px; height:40px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8;">
                         </div>
@@ -49,7 +49,8 @@
                             <option value="inactive">inactive</option>
                         </select>
                     </div>
-                    <textarea name="description" id="catDesc" rows="2" placeholder="Mô tả danh mục..."></textarea>
+                    <br>
+                    <textarea name="description" rows="3" placeholder="Mô tả danh mục..."></textarea>
                     <br><br>
                     <button type="submit" class="btn btn-success">Lưu Danh Mục</button>
                 </form>

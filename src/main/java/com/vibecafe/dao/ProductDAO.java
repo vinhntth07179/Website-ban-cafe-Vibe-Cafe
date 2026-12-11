@@ -13,7 +13,7 @@ public class ProductDAO {
         List<Product> list = new ArrayList<>();
         StringBuilder sql = new StringBuilder(
                 "SELECT p.id, p.category_id, p.brand_id, p.name, p.slug, p.description, "
-                + "       p.origin, p.status, p.is_featured, p.created_at, "
+                + "       p.origin, p.status, p.is_featured, "
                 + "       c.name AS category_name, b.name AS brand_name, pi.image_url "
                 + "FROM products p "
                 + "LEFT JOIN categories c ON p.category_id = c.id "
@@ -142,7 +142,7 @@ public class ProductDAO {
 
     public boolean insert(Product p) {
         String sql = "INSERT INTO products (category_id, brand_id, name, slug, description, origin, status, is_featured) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, p.getCategoryId());
             if (p.getBrandId() != null) {
                 ps.setInt(2, p.getBrandId());
@@ -155,7 +155,22 @@ public class ProductDAO {
             ps.setNString(6, p.getOrigin());
             ps.setString(7, p.getStatus());
             ps.setBoolean(8, p.isFeatured());
-            return ps.executeUpdate() > 0;
+
+            int rows = ps.executeUpdate();
+            if (rows <= 0) {
+                return false;
+            }
+
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    int newProductId = keys.getInt(1);
+                    p.setId(newProductId);
+                    if (p.getImageUrl() != null && !p.getImageUrl().isBlank()) {
+                        savePrimaryImage(newProductId, p.getImageUrl());
+                    }
+                }
+            }
+            return true;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
@@ -178,7 +193,12 @@ public class ProductDAO {
             ps.setString(7, p.getStatus());
             ps.setBoolean(8, p.isFeatured());
             ps.setInt(9, p.getId());
-            return ps.executeUpdate() > 0;
+
+            boolean updated = ps.executeUpdate() > 0;
+            if (updated && p.getImageUrl() != null && !p.getImageUrl().isBlank()) {
+                savePrimaryImage(p.getId(), p.getImageUrl());
+            }
+            return updated;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;

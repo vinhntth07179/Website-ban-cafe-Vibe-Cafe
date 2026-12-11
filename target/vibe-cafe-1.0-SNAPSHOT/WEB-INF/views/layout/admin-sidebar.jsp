@@ -82,15 +82,6 @@
         <div class="nav-group-title">Vận hành &amp; Tài khoản</div>
         <ul>
             <li>
-                <a href="${pageContext.request.contextPath}/admin/inventories"
-                   class="${fn:contains(uri, '/admin/inventories') ? 'active' : ''}">
-                    <svg class="nav-icon" viewBox="0 0 24 24">
-                    <path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zm-1 6H5v-4h14v4zM20 3H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zm-1 6H5V5h14v4z"/>
-                    </svg>
-                    <span>Kho hàng</span>
-                </a>
-            </li>
-            <li>
                 <a href="${pageContext.request.contextPath}/admin/orders"
                    class="${fn:contains(uri, '/admin/orders') ? 'active' : ''}">
                     <svg class="nav-icon" viewBox="0 0 24 24">

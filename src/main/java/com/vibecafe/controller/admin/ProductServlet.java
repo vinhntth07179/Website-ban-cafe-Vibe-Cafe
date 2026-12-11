@@ -16,9 +16,9 @@ import java.nio.file.Path;
 @WebServlet("/admin/products")
 
 @MultipartConfig(
-        fileSizeThreshold = 1024 * 1024,
-        maxFileSize = 5 * 1024 * 1024,
-        maxRequestSize = 10 * 1024 * 1024
+    fileSizeThreshold = 1024 * 1024,      // 1MB
+    maxFileSize = 1024 * 1024 * 5,        // 5MB
+    maxRequestSize = 1024 * 1024 * 10     // 10MB
 )
 
 public class ProductServlet extends HttpServlet {
@@ -31,21 +31,27 @@ public class ProductServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getParameter("action");
         if ("edit".equals(action)) {
-            int id = Integer.parseInt(req.getParameter("id"));
-            Product product = productDAO.findById(id);
-            if (product != null) {
-                req.setAttribute("pageTitle", "Sửa Sản Phẩm #" + product.getId() + " - Vibe Cafe");
-                req.setAttribute("product", product);
-                req.setAttribute("categories", categoryDAO.findAll(null, null));
-                req.setAttribute("brands", brandDAO.findAll(null, null));
-                req.getRequestDispatcher("/WEB-INF/views/admin/products/form.jsp").forward(req, resp);
-                return;
+            String idParam = req.getParameter("id");
+            if (idParam != null && !idParam.isBlank()) {
+                int id = Integer.parseInt(idParam.trim());
+                Product product = productDAO.findById(id);
+                if (product != null) {
+                    req.setAttribute("pageTitle", "Sửa Sản Phẩm #" + product.getId() + " - Vibe Cafe");
+                    req.setAttribute("product", product);
+                    req.setAttribute("categories", categoryDAO.findAll(null, null));
+                    req.setAttribute("brands", brandDAO.findAll(null, null));
+                    req.getRequestDispatcher("/WEB-INF/views/admin/products/form.jsp").forward(req, resp);
+                    return;
+                }
             }
             resp.sendRedirect(req.getContextPath() + "/admin/products");
             return;
         }
         if ("delete".equals(action)) {
-            productDAO.delete(Integer.parseInt(req.getParameter("id")));
+            String idParam = req.getParameter("id");
+            if (idParam != null && !idParam.isBlank()) {
+                productDAO.delete(Integer.parseInt(idParam.trim()));
+            }
             resp.sendRedirect(req.getContextPath() + "/admin/products");
             return;
         }
@@ -94,16 +100,16 @@ public class ProductServlet extends HttpServlet {
             }
             String fileName = "prod-" + System.currentTimeMillis() + ext;
 
-            String uploadDirPath = req.getServletContext().getRealPath("/assets/images");
+            String uploadDirPath = req.getServletContext().getRealPath("/assets/images/products");
             if (uploadDirPath == null) {
-                uploadDirPath = "src/main/webapp/assets/images";
+                uploadDirPath = "src/main/webapp/assets/images/products";
             }
             File uploadDir = new File(uploadDirPath);
             if (!uploadDir.exists()) {
                 uploadDir.mkdirs();
             }
             filePart.write(new File(uploadDir, fileName).getAbsolutePath());
-            imagePath = "/assets/images/" + fileName;
+            imagePath = "/assets/images/products/" + fileName;
         }
 
         Product p = new Product();

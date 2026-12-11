@@ -76,16 +76,16 @@ public class CategoryServlet extends HttpServlet {
             }
             String fileName = "cat-" + System.currentTimeMillis() + ext;
 
-            String uploadDirPath = req.getServletContext().getRealPath("/assets/images");
+            String uploadDirPath = req.getServletContext().getRealPath("/assets/images/categories");
             if (uploadDirPath == null) {
-                uploadDirPath = "src/main/webapp/assets/images";
+                uploadDirPath = "src/main/webapp/assets/images/categories";
             }
             File uploadDir = new File(uploadDirPath);
             if (!uploadDir.exists()) {
                 uploadDir.mkdirs();
             }
             filePart.write(new File(uploadDir, fileName).getAbsolutePath());
-            imagePath = "/assets/images/" + fileName;
+            imagePath = "/assets/images/categories/" + fileName;
         }
 
         Category c = new Category();
