@@ -100,3 +100,32 @@ body {
     color: #6F4E37;
     font-weight: 600;
 }
+
+.auth-password-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.auth-password-box input {
+    width: 100%;
+    padding-right: 54px;
+    box-sizing: border-box;
+}
+
+.auth-toggle-pw {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #6F4E37;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.auth-toggle-pw:hover {
+    text-decoration: underline;
+}

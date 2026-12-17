@@ -79,6 +79,7 @@
 
         <div class="main-content">
             <jsp:include page="/WEB-INF/views/layout/staff-header.jsp" />
+            <jsp:include page="/WEB-INF/views/layout/staff-alert.jsp" />
 
             <h1 class="staff-heading">Tra cứu khách hàng &amp; Hỗ trợ / Khiếu nại</h1>
             <p class="staff-subtitle">Tìm kiếm khách hàng, xem lịch sử đơn hàng và tiếp nhận / xử lý phiếu hỗ trợ.</p>

@@ -82,6 +82,7 @@
 
         <div class="main-content">
             <jsp:include page="/WEB-INF/views/layout/staff-header.jsp" />
+            <jsp:include page="/WEB-INF/views/layout/staff-alert.jsp" />
 
             <h1 class="staff-heading">Quản lý đơn hàng</h1>
             <p class="staff-subtitle">Tra cứu đơn hàng, xác nhận đơn, cập nhật trạng thái và xác nhận thanh toán.</p>

@@ -24,27 +24,68 @@
                 <a href="${pageContext.request.contextPath}/admin/variants" class="btn btn-primary">Quay lại danh sách</a>
             </div>
 
-            <div class="panel-box">
-                <form method="post" action="${pageContext.request.contextPath}/admin/variants">
-                    <input type="hidden" name="id" value="${variant.id}">
-                    <div class="form-grid">
-                        <select name="productId" required>
-                            <c:forEach var="p" items="${products}">
-                                <option value="${p.id}" ${variant.productId == p.id ? 'selected' : ''}>${p.name}</option>
-                            </c:forEach>
-                        </select>
-                        <input type="text" name="sku" value="<c:out value='${variant.sku}'/>" placeholder="SKU" required>
-                        <input type="text" name="variantName" value="<c:out value='${variant.variantName}'/>" placeholder="Tên biến thể" required>
-                        <input type="number" step="0.01" name="price" value="${variant.price}" placeholder="Giá bán" required>
-                        <input type="number" step="0.01" name="salePrice" value="${variant.salePrice}" placeholder="Giá khuyến mãi">
-                        <input type="number" step="0.01" name="weight" value="${variant.weight}" placeholder="Khối lượng (g)">
-                        <select name="status">
-                            <option value="active" ${variant.status == 'active' ? 'selected' : ''}>active</option>
-                            <option value="inactive" ${variant.status == 'inactive' ? 'selected' : ''}>inactive</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-success">Cập Nhật Biến Thể</button>
+            <div class="panel-box" style="margin-top: 18px;">
+                <h3 style="margin-top:0;">Giá Trị Thuộc Tính Biến Thể (variant_attribute_values)</h3>
+
+                <%-- Form gán nhanh thêm 1 giá trị thuộc tính --%>
+                <form method="post" action="${pageContext.request.contextPath}/admin/variants"
+                      style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
+                    <input type="hidden" name="action" value="addAttrValue">
+                    <input type="hidden" name="variantId" value="${variant.id}">
+
+                    <select name="attributeValueId" required style="min-width: 260px;">
+                        <option value="">-- Chọn Thuộc tính : Giá trị --</option>
+                        <c:forEach var="opt" items="${allAttrOptions}">
+                            <option value="${opt.attributeValueId}">
+                                <c:out value="${opt.attributeName}"/> : <c:out value="${opt.valueName}"/>
+                            </option>
+                        </c:forEach>
+                    </select>
+
+                    <button type="submit" class="btn btn-success btn-sm">+ Thêm giá trị thuộc tính</button>
                 </form>
+
+                <%-- Bảng các giá trị thuộc tính hiện có của biến thể --%>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Thuộc tính</th>
+                            <th>Giá trị</th>
+                            <th style="text-align:center; width:120px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <c:choose>
+                            <c:when test="${empty variantAttrValues}">
+                                <tr>
+                                    <td colspan="4" style="text-align:center; color:#777;">
+                                        Biến thể này chưa có giá trị thuộc tính nào.
+                                    </td>
+                                </tr>
+                            </c:when>
+                            <c:otherwise>
+                                <c:forEach var="item" items="${variantAttrValues}" varStatus="st">
+                                    <tr>
+                                        <td>${st.index + 1}</td>
+                                        <td><strong><c:out value="${item.attributeName}"/></strong></td>
+                                        <td><span class="badge badge-active"><c:out value="${item.valueName}"/></span></td>
+                                        <td style="text-align:center;">
+                                            <form method="post" action="${pageContext.request.contextPath}/admin/variants"
+                                                  style="margin:0; display:inline;"
+                                                  onsubmit="return confirm('Xóa thuộc tính ${item.attributeName}: ${item.valueName} khỏi biến thể này?');">
+                                                <input type="hidden" name="action" value="removeAttrValue">
+                                                <input type="hidden" name="variantId" value="${variant.id}">
+                                                <input type="hidden" name="attributeValueId" value="${item.attributeValueId}">
+                                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                </c:forEach>
+                            </c:otherwise>
+                        </c:choose>
+                    </tbody>
+                </table>
             </div>
 
             <jsp:include page="/WEB-INF/views/layout/admin-footer.jsp" />

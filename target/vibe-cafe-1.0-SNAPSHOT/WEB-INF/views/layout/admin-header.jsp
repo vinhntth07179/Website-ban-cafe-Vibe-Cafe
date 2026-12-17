@@ -105,11 +105,11 @@
     </div>
 
     <div class="vibe-header-right">
-        <c:if test="${not empty sessionScope.USER_SESSION}">
+        <c:if test="${not empty sessionScope.currentUser}">
             <div class="vibe-user-box">
                 <c:choose>
-                    <c:when test="${not empty sessionScope.USER_SESSION.avatar}">
-                        <img src="${pageContext.request.contextPath}${sessionScope.USER_SESSION.avatar}"
+                    <c:when test="${not empty sessionScope.currentUser.avatar}">
+                        <img src="${pageContext.request.contextPath}${sessionScope.currentUser.avatar}"
                              alt="Avatar"
                              class="vibe-avatar-img"
                              onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
@@ -129,8 +129,8 @@
                 </c:choose>
 
                 <div class="vibe-user-meta">
-                    <span>Xin chào, <strong>${sessionScope.USER_SESSION.fullName}</strong></span>
-                    <span class="vibe-role-tag">${sessionScope.USER_SESSION.roleName}</span>
+                    <span>Xin chào, <strong>${sessionScope.currentUser.fullName}</strong></span>
+                    <span class="vibe-role-tag">${sessionScope.currentUser.roleName}</span>
                 </div>
             </div>
                 

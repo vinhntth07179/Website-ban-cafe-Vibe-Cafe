@@ -48,18 +48,19 @@
 
     <!-- Trang mặc định khi truy cập root -->
     <welcome-file-list>
-        <welcome-file>login</welcome-file>
+        <welcome-file>home</welcome-file>
         <welcome-file>index.html</welcome-file>
     </welcome-file-list>
 
     <!-- Trang lỗi tùy chỉnh (tùy chọn) -->
     <error-page>
         <error-code>404</error-code>
-        <location>/WEB-INF/views/auth/login.jsp</location>
+        <location>/WEB-INF/views/error/404.jsp</location>
     </error-page>
     <error-page>
         <error-code>500</error-code>
-        <location>/WEB-INF/views/auth/login.jsp</location>
+        <location>/WEB-INF/views/error/500.jsp</location>
     </error-page>
+
     
 </web-app>

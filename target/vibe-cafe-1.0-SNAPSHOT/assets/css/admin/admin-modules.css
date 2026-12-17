@@ -136,3 +136,12 @@
     color: #E65100;
 }
 
+.badge-pending-shipping {
+    background-color: #fff3cd;
+    color: #9a5b00;
+}
+
+.badge-cancelled-rejected {
+    background-color: #fdecea;
+    color: #b71c1c;
+}

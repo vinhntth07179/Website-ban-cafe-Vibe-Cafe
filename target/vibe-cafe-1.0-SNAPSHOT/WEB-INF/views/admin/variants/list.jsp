@@ -6,6 +6,7 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html lang="vi">
     <head>
@@ -13,11 +14,44 @@
         <title>${pageTitle}</title>
         <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/admin.css">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/admin/admin-modules.css">
+        <style>
+            .variant-table th,
+            .variant-table td {
+                vertical-align: middle;
+                padding: 10px 12px;
+            }
+            .variant-actions {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                white-space: nowrap;
+            }
+            .variant-attr-tags {
+                display: inline-block;
+                padding: 3px 8px;
+                border-radius: 6px;
+                font-size: 12px;
+                background: #f5efe9;
+                color: #4e342e;
+                border: 1px solid #e0d2c7;
+            }
+            .variant-attr-empty {
+                color: #9e9e9e;
+                font-style: italic;
+                font-size: 12.5px;
+            }
+            .price-invalid {
+                color: #b71c1c;
+                font-weight: 600;
+            }
+        </style>
     </head>
     <body>
         <jsp:include page="/WEB-INF/views/layout/admin-sidebar.jsp" />
         <div class="main-content">
             <jsp:include page="/WEB-INF/views/layout/admin-header.jsp" />
+            <jsp:include page="/WEB-INF/views/layout/admin-alert.jsp" />
 
             <div class="toolbar">
                 <form method="get" action="${pageContext.request.contextPath}/admin/variants">
@@ -49,29 +83,81 @@
                 </form>
             </div>
 
-            <table class="data-table">
-                <thead>
-                    <tr><th>ID</th><th>Sản phẩm</th><th>SKU</th><th>Biến thể</th><th>Giá bán</th><th>Giá KM</th><th>Trạng thái</th><th>Thao tác</th></tr>
-                </thead>
-                <tbody>
-                    <c:forEach var="v" items="${variants}">
+                <table class="data-table variant-table">
+                    <thead>
                         <tr>
-                            <td>${v.id}</td>
-                            <td>${v.productName}</td>
-                            <td><strong>${v.sku}</strong></td>
-                            <td>${v.variantName}</td>
-                            <td>${v.price}</td>
-                            <td>${v.salePrice}</td>
-                            <td><span class="badge ${v.status == 'active' ? 'badge-active' : 'badge-inactive'}">${v.status}</span></td>
-                            <td>
-                                <a class="btn btn-warning btn-sm"
-                                   href="${pageContext.request.contextPath}/admin/variants?action=edit&id=${v.id}">Sửa</a>
-                                <a class="btn btn-danger btn-sm" href="${pageContext.request.contextPath}/admin/variants?action=delete&id=${v.id}">Xóa</a>
-                            </td>
+                            <th style="width: 68px;">ID</th>
+                            <th>Sản phẩm</th>
+                            <th style="width: 135px;">SKU</th>
+                            <th>Biến thể</th>
+                            <th>Thuộc tính</th>
+                            <th style="width: 125px; text-align: right;">Giá bán</th>
+                            <th style="width: 125px; text-align: right;">Giá KM</th>
+                            <th style="width: 95px; text-align: center;">Trạng thái</th>
+                            <th style="width: 135px; text-align: center;">Thao tác</th>
                         </tr>
-                    </c:forEach>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <c:choose>
+                            <c:when test="${empty variants}">
+                                <tr>
+                                    <td colspan="9" style="text-align: center; color: #777; padding: 18px;">
+                                        Chưa có biến thể sản phẩm nào.
+                                    </td>
+                                </tr>
+                            </c:when>
+                            <c:otherwise>
+                                <c:forEach var="v" items="${variants}">
+                                    <tr>
+                                        <td><strong>${v.id}</strong></td>
+                                        <td><c:out value="${v.productName}"/></td>
+                                        <td><code><c:out value="${v.sku}"/></code></td>
+                                        <td><strong><c:out value="${v.variantName}"/></strong></td>
+                                        <td>
+                                            <c:choose>
+                                                <c:when test="${not empty variantAttrSummaryMap[v.id]}">
+                                                    <span class="variant-attr-tags"><c:out value="${variantAttrSummaryMap[v.id]}"/></span>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <span class="variant-attr-empty">Chưa gán thuộc tính</span>
+                                                </c:otherwise>
+                                            </c:choose>
+                                        </td>
+                                        <td style="text-align: right; white-space: nowrap;">
+                                <fmt:formatNumber value="${v.price}" type="number" groupingUsed="true" maxFractionDigits="0" /> VNĐ
+                                </td>
+                                <td style="text-align: right; white-space: nowrap;">
+                                    <c:choose>
+                                        <c:when test="${not empty v.salePrice}">
+                                            <span class="${v.salePrice >= v.price ? 'price-invalid' : ''}">
+                                                <fmt:formatNumber value="${v.salePrice}" type="number" groupingUsed="true" maxFractionDigits="0" /> VNĐ
+                                            </span>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <span style="color: #9e9e9e;">—</span>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </td>
+                                <td style="text-align: center; white-space: nowrap;">
+                                    <span class="badge ${v.status == 'active' ? 'badge-active' : 'badge-low'}">
+                                        <c:out value="${v.status}"/>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="variant-actions">
+                                        <a href="${pageContext.request.contextPath}/admin/variants?action=edit&id=${v.id}"
+                                           class="btn btn-warning btn-sm">Sửa</a>
+                                        <a href="${pageContext.request.contextPath}/admin/variants?action=delete&id=${v.id}"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Xóa biến thể #${v.id} (${v.sku})?');">Xóa</a>
+                                    </div>
+                                </td>
+                                </tr>
+                            </c:forEach>
+                        </c:otherwise>
+                    </c:choose>
+                    </tbody>
+                </table>
             <jsp:include page="/WEB-INF/views/layout/admin-footer.jsp" />
         </div>
         <script>
