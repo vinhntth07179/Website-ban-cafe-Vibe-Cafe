@@ -125,4 +125,23 @@ public class VariantDAO {
             return false;
         }
     }
+
+    public boolean isSkuExists(String sku, Integer excludeId) {
+        StringBuilder sql = new StringBuilder("SELECT 1 FROM product_variants WHERE UPPER(LTRIM(RTRIM(sku))) = UPPER(?)");
+        if (excludeId != null) {
+            sql.append(" AND id <> ?");
+        }
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            ps.setString(1, sku.trim());
+            if (excludeId != null) {
+                ps.setInt(2, excludeId);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return true;
+        }
+    }
 }

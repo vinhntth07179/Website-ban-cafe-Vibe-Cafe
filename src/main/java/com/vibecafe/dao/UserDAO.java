@@ -48,7 +48,7 @@ public class UserDAO {
         }
     }
 
-    public List<User> findAllForAdmin(String q, String roleId, String status) {
+    public List<User> findAllForAdmin(String q, String roleFilter, String status) {
         List<User> list = new ArrayList<>();
         StringBuilder sql = new StringBuilder(
                 "SELECT u.*, r.name AS role_name FROM users u JOIN roles r ON u.role_id = r.id WHERE 1=1"
@@ -56,10 +56,17 @@ public class UserDAO {
         if (q != null && !q.isBlank()) {
             sql.append(" AND (u.full_name LIKE ? OR u.email LIKE ? OR u.phone LIKE ?)");
         }
-        if (roleId != null && !roleId.isBlank() && !"all".equals(roleId)) {
-            sql.append(" AND u.role_id = ?");
+        boolean filterById = false;
+        if (roleFilter != null && !roleFilter.isBlank() && !"all".equalsIgnoreCase(roleFilter.trim())) {
+            try {
+                Integer.parseInt(roleFilter.trim());
+                filterById = true;
+                sql.append(" AND u.role_id = ?");
+            } catch (NumberFormatException ex) {
+                sql.append(" AND UPPER(r.name) = UPPER(?)");
+            }
         }
-        if (status != null && !status.isBlank() && !"all".equals(status)) {
+        if (status != null && !status.isBlank() && !"all".equalsIgnoreCase(status.trim())) {
             sql.append(" AND u.status = ?");
         }
         sql.append(" ORDER BY u.id DESC");
@@ -72,11 +79,15 @@ public class UserDAO {
                 ps.setString(i++, kw);
                 ps.setString(i++, kw);
             }
-            if (roleId != null && !roleId.isBlank() && !"all".equals(roleId)) {
-                ps.setInt(i++, Integer.parseInt(roleId));
+            if (roleFilter != null && !roleFilter.isBlank() && !"all".equalsIgnoreCase(roleFilter.trim())) {
+                if (filterById) {
+                    ps.setInt(i++, Integer.parseInt(roleFilter.trim()));
+                } else {
+                    ps.setString(i++, roleFilter.trim());
+                }
             }
-            if (status != null && !status.isBlank() && !"all".equals(status)) {
-                ps.setString(i++, status);
+            if (status != null && !status.isBlank() && !"all".equalsIgnoreCase(status.trim())) {
+                ps.setString(i++, status.trim());
             }
 
             ResultSet rs = ps.executeQuery();
@@ -144,6 +155,29 @@ public class UserDAO {
         }
     }
 
+    public boolean updatePassword(int userId, String newPassword) {
+        String sql = "UPDATE users SET password = ?, updated_at = GETDATE() WHERE id = ?";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, newPassword);
+            ps.setInt(2, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean delete(int userId) {
+        String sql = "DELETE FROM users WHERE id = ?";
+        try (Connection conn = DBUtil.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public boolean toggleStatus(int id, String currentStatus) {
         String next = "active".equalsIgnoreCase(currentStatus) ? "inactive" : "active";
         String sql = "UPDATE users SET status = ?, updated_at = GETDATE() WHERE id = ?";
@@ -155,25 +189,6 @@ public class UserDAO {
             e.printStackTrace();
             return false;
         }
-    }
-
-    private int resolveRoleId(Connection conn, String roleName) throws SQLException {
-        String targetRole = (roleName != null && !roleName.isBlank()) ? roleName.trim().toUpperCase() : "CUSTOMER";
-        String sql = "SELECT id FROM roles WHERE UPPER(name) = ?";
-        try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, targetRole);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt("id");
-                }
-            }
-        }
-        try (PreparedStatement psFallback = conn.prepareStatement("SELECT TOP 1 id FROM roles WHERE name = 'CUSTOMER'"); ResultSet rsFallback = psFallback.executeQuery()) {
-            if (rsFallback.next()) {
-                return rsFallback.getInt("id");
-            }
-        }
-        throw new SQLException("Không tìm thấy vai trò hợp lệ trong bảng roles.");
     }
 
     public Integer findRoleIdByName(String roleName) {
