@@ -4,6 +4,7 @@ import com.vibecafe.dao.BrandDAO;
 import com.vibecafe.dao.CategoryDAO;
 import com.vibecafe.dao.ProductDAO;
 import com.vibecafe.model.Product;
+import com.vibecafe.util.AlertHelper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
@@ -14,13 +15,11 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 @WebServlet("/admin/products")
-
 @MultipartConfig(
-    fileSizeThreshold = 1024 * 1024,      // 1MB
-    maxFileSize = 1024 * 1024 * 5,        // 5MB
-    maxRequestSize = 1024 * 1024 * 10     // 10MB
+        fileSizeThreshold = 1024 * 1024,
+        maxFileSize = 1024 * 1024 * 5,
+        maxRequestSize = 1024 * 1024 * 10
 )
-
 public class ProductServlet extends HttpServlet {
 
     private final ProductDAO productDAO = new ProductDAO();
@@ -29,6 +28,9 @@ public class ProductServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
+        resp.setCharacterEncoding("UTF-8");
+
         String action = req.getParameter("action");
         if ("edit".equals(action)) {
             String idParam = req.getParameter("id");
@@ -44,13 +46,22 @@ public class ProductServlet extends HttpServlet {
                     return;
                 }
             }
+            AlertHelper.setError(req, "Không tìm thấy sản phẩm cần sửa.");
             resp.sendRedirect(req.getContextPath() + "/admin/products");
             return;
         }
         if ("delete".equals(action)) {
             String idParam = req.getParameter("id");
             if (idParam != null && !idParam.isBlank()) {
-                productDAO.delete(Integer.parseInt(idParam.trim()));
+                int id = Integer.parseInt(idParam.trim());
+                boolean ok = productDAO.delete(id);
+                if (ok) {
+                    AlertHelper.setSuccess(req, "Đã xóa sản phẩm #" + id + " thành công.");
+                } else {
+                    AlertHelper.setError(req, "Không thể xóa sản phẩm #" + id + " (có thể đang có biến thể hoặc đơn hàng liên quan).");
+                }
+            } else {
+                AlertHelper.setError(req, "ID sản phẩm không hợp lệ.");
             }
             resp.sendRedirect(req.getContextPath() + "/admin/products");
             return;
@@ -69,16 +80,24 @@ public class ProductServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
+        resp.setCharacterEncoding("UTF-8");
+
         String idStr = req.getParameter("id");
-        String name = req.getParameter("name");
-        String slug = req.getParameter("slug");
-        int categoryId = Integer.parseInt(req.getParameter("categoryId"));
+        String name = req.getParameter("name") != null ? req.getParameter("name").trim() : "";
+        String slug = req.getParameter("slug") != null ? req.getParameter("slug").trim() : "";
+        int categoryId = Integer.parseInt(req.getParameter("categoryId").trim());
         String brandIdStr = req.getParameter("brandId");
-        Integer brandId = (brandIdStr != null && !brandIdStr.isBlank()) ? Integer.parseInt(brandIdStr) : null;
+        Integer brandId = (brandIdStr != null && !brandIdStr.isBlank()) ? Integer.parseInt(brandIdStr.trim()) : null;
         String origin = req.getParameter("origin");
         String description = req.getParameter("description");
         String status = req.getParameter("status");
         boolean featured = req.getParameter("featured") != null;
+
+        if (name.isBlank()) {
+            AlertHelper.setError(req, "Tên sản phẩm không được để trống.");
+            resp.sendRedirect(req.getContextPath() + "/admin/products");
+            return;
+        }
 
         String existingImage = req.getParameter("existingImage");
         String imagePath = (existingImage != null && !existingImage.isBlank()) ? existingImage : null;
@@ -98,6 +117,7 @@ public class ProductServlet extends HttpServlet {
             if (dot >= 0) {
                 ext = submittedName.substring(dot).toLowerCase();
             }
+
             String fileName = "prod-" + System.currentTimeMillis() + ext;
 
             String uploadDirPath = req.getServletContext().getRealPath("/assets/images/products");
@@ -108,8 +128,29 @@ public class ProductServlet extends HttpServlet {
             if (!uploadDir.exists()) {
                 uploadDir.mkdirs();
             }
-            filePart.write(new File(uploadDir, fileName).getAbsolutePath());
+
+            File savedFile = new File(uploadDir, fileName);
+            filePart.write(savedFile.getAbsolutePath());
             imagePath = "/assets/images/products/" + fileName;
+
+            try {
+                File sourceWebDir = new File(System.getProperty("user.dir"), "web/assets/images/products");
+                if (sourceWebDir.getParentFile() == null || !sourceWebDir.getParentFile().exists()) {
+                    sourceWebDir = new File(System.getProperty("user.dir"), "src/main/webapp/assets/images/products");
+                }
+                if (sourceWebDir.getParentFile() != null && sourceWebDir.getParentFile().exists()) {
+                    if (!sourceWebDir.exists()) {
+                        sourceWebDir.mkdirs();
+                    }
+                    java.nio.file.Path srcFile = savedFile.toPath();
+                    java.nio.file.Path dstFile = new File(sourceWebDir, fileName).toPath();
+                    if (java.nio.file.Files.exists(srcFile)) {
+                        java.nio.file.Files.copy(srcFile, dstFile, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    }
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
         }
 
         Product p = new Product();
@@ -124,10 +165,21 @@ public class ProductServlet extends HttpServlet {
         p.setImageUrl(imagePath);
 
         if (idStr != null && !idStr.isBlank()) {
-            p.setId(Integer.parseInt(idStr));
-            productDAO.update(p);
+            int id = Integer.parseInt(idStr.trim());
+            p.setId(id);
+            boolean ok = productDAO.update(p);
+            if (ok) {
+                AlertHelper.setSuccess(req, "Đã cập nhật sản phẩm #" + id + " thành công.");
+            } else {
+                AlertHelper.setError(req, "Cập nhật sản phẩm #" + id + " thất bại.");
+            }
         } else {
-            productDAO.insert(p);
+            boolean ok = productDAO.insert(p);
+            if (ok) {
+                AlertHelper.setSuccess(req, "Đã thêm sản phẩm \"" + name + "\" thành công.");
+            } else {
+                AlertHelper.setError(req, "Thêm sản phẩm mới thất bại.");
+            }
         }
         resp.sendRedirect(req.getContextPath() + "/admin/products");
     }
