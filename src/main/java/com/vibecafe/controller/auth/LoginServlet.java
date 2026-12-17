@@ -28,7 +28,7 @@ public class LoginServlet extends HttpServlet {
         if (user != null) {
             String role = (user.getRoleName() != null) ? user.getRoleName().trim().toUpperCase() : "CUSTOMER";
             HttpSession session = req.getSession(true);
-            session.setAttribute("USER_SESSION", user);
+            session.setAttribute("currentUser", user);
 
             String ctx = req.getContextPath();
             if ("ADMIN".equals(role)) {
