@@ -25,7 +25,7 @@ public class StaffAuthFilter implements Filter {
         if (session != null) {
             Object obj = session.getAttribute("user");
             if (obj == null) {
-                obj = session.getAttribute("USER_SESSION");
+                obj = session.getAttribute("currentUser");
             }
             if (obj instanceof User) {
                 user = (User) obj;

@@ -1,6 +1,7 @@
 package com.vibecafe.controller.staff;
 
 import com.vibecafe.dao.DashboardDAO;
+import com.vibecafe.util.AlertHelper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,10 +16,26 @@ public class StaffDashboardServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        req.setAttribute("pageTitle", "Khu Vực Nhân Viên - Vibe Cafe");
-        req.setAttribute("pendingOrdersCount", dashboardDAO.countPendingOrders());
-        req.setAttribute("lowStockCount", dashboardDAO.countLowStock(10));
-        req.setAttribute("recentOrders", dashboardDAO.getRecentOrders(10));
+        req.setCharacterEncoding("UTF-8");
+        resp.setCharacterEncoding("UTF-8");
+
+        try {
+            int lowStockThreshold = 10;
+            int pendingCount = dashboardDAO.countPendingOrders();
+            int lowStockCount = dashboardDAO.countLowStock(lowStockThreshold);
+
+            req.setAttribute("pageTitle", "Khu Vực Nhân Viên - Vibe Cafe");
+            req.setAttribute("pendingOrdersCount", pendingCount);
+            req.setAttribute("lowStockCount", lowStockCount);
+            req.setAttribute("recentOrders", dashboardDAO.getRecentOrders(10));
+
+            if (lowStockCount > 0) {
+                AlertHelper.setError(req, "Cảnh báo: có " + lowStockCount + " mặt hàng sắp hết tồn kho (dưới " + lowStockThreshold + ").");
+            }
+        } catch (Exception e) {
+            AlertHelper.setError(req, "Không thể tải đầy đủ dữ liệu tổng quan khu vực nhân viên.");
+        }
+
         req.getRequestDispatcher("/WEB-INF/views/staff/dashboard.jsp").forward(req, resp);
     }
 }

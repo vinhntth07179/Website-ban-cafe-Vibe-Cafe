@@ -19,7 +19,7 @@ public class AdminAuthFilter implements Filter {
         HttpServletResponse resp = (HttpServletResponse) response;
         HttpSession session = req.getSession(false);
 
-        User currentUser = (session != null) ? (User) session.getAttribute("USER_SESSION") : null;
+        User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
 
         if (currentUser == null || !"ADMIN".equalsIgnoreCase(currentUser.getRoleName())) {
             resp.sendRedirect(req.getContextPath() + "/login?error=unauthorized");
