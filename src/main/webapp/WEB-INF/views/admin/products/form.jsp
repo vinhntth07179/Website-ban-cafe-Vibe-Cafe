@@ -1,6 +1,6 @@
 <%-- 
     Document   : form
-    Created on : Dec 4, 2026, 7:59:51 PM
+    Created on : Dec 4, 2026, 7:59:51 PM
     Author     : Admin
 --%>
 
@@ -26,8 +26,9 @@
 
             <div class="panel-box">
                 <form method="post" action="${pageContext.request.contextPath}/admin/products" enctype="multipart/form-data">
+                    <c:set var="rawProdImg" value="${not empty product.imageUrl ? product.imageUrl : product.image}" />
                     <input type="hidden" name="id" value="${product.id}">
-                    <input type="hidden" name="existingImage" value="<c:out value='${product.imageUrl}'/>">
+                    <input type="hidden" name="existingImage" value="<c:out value='${rawProdImg}'/>">
 
                     <div class="form-grid">
                         <input type="text" name="name" value="<c:out value='${product.name}'/>" placeholder="Tên sản phẩm" required>
@@ -52,14 +53,27 @@
 
                     <br>
                     <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-                        <c:set var="editPImgSrc" value="${product.imageUrl}" />
-                        <c:if test="${not empty editPImgSrc and not editPImgSrc.startsWith('http')}">
-                            <c:set var="editPImgSrc" value="${pageContext.request.contextPath}${product.imageUrl}" />
+                        <c:set var="editPImgSrc" value="" />
+                        <c:if test="${not empty rawProdImg}">
+                            <c:choose>
+                                <c:when test="${rawProdImg.startsWith('http')}">
+                                    <c:set var="editPImgSrc" value="${rawProdImg}" />
+                                </c:when>
+                                <c:when test="${not empty pageContext.request.contextPath and rawProdImg.startsWith(pageContext.request.contextPath)}">
+                                    <c:set var="editPImgSrc" value="${rawProdImg}" />
+                                </c:when>
+                                <c:otherwise>
+                                    <c:set var="normalizedProdPath" value="${rawProdImg.startsWith('/') ? rawProdImg : '/'.concat(rawProdImg)}" />
+                                    <c:set var="editPImgSrc" value="${pageContext.request.contextPath}${normalizedProdPath}" />
+                                </c:otherwise>
+                            </c:choose>
                         </c:if>
+
                         <img id="editProdPreview"
-                             src="${not empty editPImgSrc ? editPImgSrc : ''}"
+                             src="${editPImgSrc}"
                              alt="Ảnh sản phẩm"
-                             style="${empty editPImgSrc ? 'display:none;' : ''} width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8;">
+                             onerror="this.style.display='none';"
+                             style="${empty editPImgSrc ? 'display:none;' : ''} width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8; flex-shrink:0;">
                         <input type="file" name="imageFile" accept="image/*" onchange="previewProdImg(this, 'editProdPreview')">
                     </div>
 
@@ -75,6 +89,8 @@
         <script>
             function previewProdImg(input, previewId) {
                 const img = document.getElementById(previewId);
+                if (!img)
+                    return;
                 if (input.files && input.files[0]) {
                     const reader = new FileReader();
                     reader.onload = function (e) {

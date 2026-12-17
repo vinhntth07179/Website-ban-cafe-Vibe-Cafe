@@ -18,6 +18,7 @@
         <jsp:include page="/WEB-INF/views/layout/admin-sidebar.jsp" />
         <div class="main-content">
             <jsp:include page="/WEB-INF/views/layout/admin-header.jsp" />
+            <jsp:include page="/WEB-INF/views/layout/admin-alert.jsp" />
 
             <div class="toolbar">
                 <form method="get" action="${pageContext.request.contextPath}/admin/products">
@@ -78,69 +79,192 @@
                 </form>
             </div>
 
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Hình ảnh</th>
-                        <th>Sản phẩm</th>
-                        <th>Danh mục</th>
-                        <th>Thương hiệu</th>
-                        <th>Xuất xứ</th>
-                        <th>Mô tả</th>
-                        <th>Trạng thái</th>
-                        <th>Thao tác</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <c:forEach var="p" items="${products}">
+            <style>
+                .product-table-card {
+                    background: #ffffff;
+                    border: 1px solid #e8ded6;
+                    border-radius: 10px;
+                    padding: 14px 16px;
+                    box-shadow: 0 4px 12px rgba(62, 39, 35, 0.05);
+                    overflow-x: auto;
+                }
+
+                .product-list-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    min-width: 860px;
+                }
+
+                .product-list-table th,
+                .product-list-table td {
+                    padding: 10px 12px;
+                    vertical-align: middle;
+                    border-bottom: 1px solid #efe7e1;
+                    font-size: 13px;
+                }
+
+                .product-list-table th {
+                    white-space: nowrap;
+                    font-weight: 700;
+                    text-align: left;
+                }
+
+                .col-id {
+                    width: 64px;
+                    text-align: center !important;
+                    font-weight: 600;
+                    color: #5d4037;
+                }
+
+                .col-img {
+                    width: 78px;
+                    text-align: center !important;
+                }
+
+                .col-status {
+                    width: 105px;
+                    text-align: center !important;
+                    white-space: nowrap;
+                }
+
+                .col-actions {
+                    width: 124px;
+                    text-align: center !important;
+                    white-space: nowrap;
+                }
+
+                .prod-thumb {
+                    width: 50px;
+                    height: 50px;
+                    object-fit: cover;
+                    border-radius: 7px;
+                    border: 1px solid #dfd3ca;
+                    background: #faf6f2;
+                    display: inline-block;
+                }
+
+                .prod-no-img {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 7px;
+                    border: 1px dashed #d7ccc8;
+                    background: #faf6f2;
+                    color: #8d6e63;
+                    font-size: 11px;
+                    text-align: center;
+                    line-height: 1.2;
+                }
+
+                .prod-desc-text {
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    max-width: 260px;
+                    color: #5d4037;
+                    line-height: 1.45;
+                }
+
+                .action-btns-row {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                    white-space: nowrap;
+                }
+
+                .action-btns-row .btn {
+                    white-space: nowrap;
+                    margin: 0;
+                }
+            </style>
+
+            <div class="product-table-card">
+                <table class="data-table product-list-table">
+                    <thead>
                         <tr>
-                            <td>${p.id}</td>
-                            <td>
-                                <c:choose>
-                                    <c:when test="${not empty p.imageUrl}">
-                                        <c:set var="pImgSrc" value="${p.imageUrl}" />
-                                        <c:if test="${not pImgSrc.startsWith('http')}">
-                                            <c:set var="pImgSrc" value="${pageContext.request.contextPath}${p.imageUrl}" />
-                                        </c:if>
-                                        <img src="${pImgSrc}" alt="<c:out value='${p.name}'/>"
-                                             style="width:52px; height:52px; object-fit:cover; border-radius:6px; border:1px solid #e0d6d0; display:block;">
-                                    </c:when>
-                                    <c:otherwise>
-                                        <span style="color:#8d6e63; font-size:12px;">Chưa có ảnh</span>
-                                    </c:otherwise>
-                                </c:choose>
-                            </td>
-                            <td><strong><c:out value="${p.name}"/></strong></td>
-                            <td><c:out value="${p.categoryName}"/></td>
-                            <td><c:out value="${p.brandName}"/></td>
-                            <td><c:out value="${p.origin}"/></td>
-                            <td style="max-width:240px; color:#5d4037;">
-                                <c:choose>
-                                    <c:when test="${not empty p.description}">
-                                        <c:out value="${p.description}"/>
-                                    </c:when>
-                                    <c:otherwise>
-                                        <span style="color:#9e9e9e; font-style:italic;">Chưa có mô tả</span>
-                                    </c:otherwise>
-                                </c:choose>
-                            </td>
-                            <td>
-                                <span class="badge ${p.status == 'active' ? 'badge-active' : 'badge-inactive'}">
-                                    ${p.status}
-                                </span>
-                            </td>
-                            <td class="action-cell">
-                                <a class="btn btn-warning btn-sm"
-                                   href="${pageContext.request.contextPath}/admin/products?action=edit&id=${p.id}">Sửa</a>
-                                <a class="btn btn-danger btn-sm"
-                                   href="${pageContext.request.contextPath}/admin/products?action=delete&id=${p.id}"
-                                   onclick="return confirm('Xóa sản phẩm này?');">Xóa</a>
-                            </td>
+                            <th class="col-id">ID</th>
+                            <th class="col-img">Hình ảnh</th>
+                            <th>Sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th>Thương hiệu</th>
+                            <th>Xuất xứ</th>
+                            <th>Mô tả</th>
+                            <th class="col-status">Trạng thái</th>
+                            <th class="col-actions">Thao tác</th>
                         </tr>
-                    </c:forEach>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <c:choose>
+                            <c:when test="${not empty products}">
+                                <c:forEach var="p" items="${products}">
+                                    <tr>
+                                        <td class="col-id">${p.id}</td>
+                                        <td class="col-img">
+                                            <c:choose>
+                                                <c:when test="${not empty p.imageUrl}">
+                                                    <c:set var="pImgSrc" value="${p.imageUrl}" />
+                                                    <c:if test="${not pImgSrc.startsWith('http') and not pImgSrc.startsWith(pageContext.request.contextPath)}">
+                                                        <c:set var="pImgSrc" value="${pageContext.request.contextPath}${p.imageUrl}" />
+                                                    </c:if>
+                                                    <img src="${pImgSrc}"
+                                                         alt="<c:out value='${p.name}'/>"
+                                                         class="prod-thumb"
+                                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                                                    <span class="prod-no-img" style="display:none;">Không có ảnh</span>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <span class="prod-no-img">Chưa có ảnh</span>
+                                                </c:otherwise>
+                                            </c:choose>
+                                        </td>
+                                        <td><strong><c:out value="${p.name}"/></strong></td>
+                                        <td><c:out value="${p.categoryName}"/></td>
+                                        <td><c:out value="${p.brandName}"/></td>
+                                        <td><c:out value="${p.origin}"/></td>
+                                        <td>
+                                            <c:choose>
+                                                <c:when test="${not empty p.description}">
+                                                    <div class="prod-desc-text" title="<c:out value='${p.description}'/>">
+                                                        <c:out value="${p.description}"/>
+                                                    </div>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <span style="color:#9e9e9e; font-style:italic;">Chưa có mô tả</span>
+                                                </c:otherwise>
+                                            </c:choose>
+                                        </td>
+                                        <td class="col-status">
+                                            <span class="badge ${p.status == 'active' ? 'badge-active' : 'badge-inactive'}">
+                                                ${p.status}
+                                            </span>
+                                        </td>
+                                        <td class="col-actions">
+                                            <div class="action-btns-row">
+                                                <a class="btn btn-warning btn-sm"
+                                                   href="${pageContext.request.contextPath}/admin/products?action=edit&id=${p.id}">Sửa</a>
+                                                <a class="btn btn-danger btn-sm"
+                                                   href="${pageContext.request.contextPath}/admin/products?action=delete&id=${p.id}"
+                                                   onclick="return confirm('Xóa sản phẩm này?');">Xóa</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </c:forEach>
+                            </c:when>
+                            <c:otherwise>
+                                <tr>
+                                    <td colspan="9" style="text-align:center; color:#8d6e63; padding:20px;">
+                                        Chưa có sản phẩm nào phù hợp với bộ lọc.
+                                    </td>
+                                </tr>
+                            </c:otherwise>
+                        </c:choose>
+                    </tbody>
+                </table>
+            </div>
             <jsp:include page="/WEB-INF/views/layout/admin-footer.jsp" />
         </div>
 

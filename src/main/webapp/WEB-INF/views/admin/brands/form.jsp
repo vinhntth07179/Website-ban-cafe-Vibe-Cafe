@@ -1,6 +1,6 @@
 <%-- 
     Document   : form
-    Created on : Dec 4, 2026, 8:00:38 PM
+    Created on : Dec 4, 2026, 8:00:38 PM
     Author     : Admin
 --%>
 
@@ -34,14 +34,28 @@
                         <input type="text" name="slug" value="<c:out value='${brand.slug}'/>" placeholder="Slug">
 
                         <div style="display:flex; align-items:center; gap:10px;">
-                            <c:set var="editLogoSrc" value="${brand.logo}" />
-                            <c:if test="${not empty editLogoSrc and not editLogoSrc.startsWith('http')}">
-                                <c:set var="editLogoSrc" value="${pageContext.request.contextPath}${brand.logo}" />
+                            <c:set var="rawBrandLogo" value="${brand.logo}" />
+                            <c:set var="editLogoSrc" value="" />
+                            <c:if test="${not empty rawBrandLogo}">
+                                <c:choose>
+                                    <c:when test="${rawBrandLogo.startsWith('http')}">
+                                        <c:set var="editLogoSrc" value="${rawBrandLogo}" />
+                                    </c:when>
+                                    <c:when test="${not empty pageContext.request.contextPath and rawBrandLogo.startsWith(pageContext.request.contextPath)}">
+                                        <c:set var="editLogoSrc" value="${rawBrandLogo}" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        <c:set var="normalizedLogoPath" value="${rawBrandLogo.startsWith('/') ? rawBrandLogo : '/'.concat(rawBrandLogo)}" />
+                                        <c:set var="editLogoSrc" value="${pageContext.request.contextPath}${normalizedLogoPath}" />
+                                    </c:otherwise>
+                                </c:choose>
                             </c:if>
+
                             <img id="editBrandPreview"
-                                 src="${not empty editLogoSrc ? editLogoSrc : ''}"
+                                 src="${editLogoSrc}"
                                  alt="Logo thương hiệu"
-                                 style="${empty editLogoSrc ? 'display:none;' : ''} width:44px; height:44px; object-fit:contain; border-radius:6px; border:1px solid #d7ccc8; background:#fff; padding:2px;">
+                                 onerror="this.style.display='none';"
+                                 style="${empty editLogoSrc ? 'display:none;' : ''} width:44px; height:44px; object-fit:contain; border-radius:6px; border:1px solid #d7ccc8; background:#fff; padding:2px; flex-shrink:0;">
                             <input type="file" name="logoFile" accept="image/*" onchange="previewBrandImg(this, 'editBrandPreview')">
                         </div>
 
@@ -64,6 +78,8 @@
         <script>
             function previewBrandImg(input, previewId) {
                 const img = document.getElementById(previewId);
+                if (!img)
+                    return;
                 if (input.files && input.files[0]) {
                     const reader = new FileReader();
                     reader.onload = function (e) {

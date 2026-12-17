@@ -1,6 +1,6 @@
 <%-- 
     Document   : detail
-    Created on : Dec 4, 2026, 4:19:43 PM
+    Created on : Dec 4, 2026, 4:19:43 PM
     Author     : Admin
 --%>
 
@@ -20,9 +20,21 @@
         <div class="main-content">
             <jsp:include page="/WEB-INF/views/layout/admin-header.jsp" />
 
+            <c:choose>
+                <c:when test="${order.orderStatus == 'pending' or order.orderStatus == 'shipping'}">
+                    <c:set var="detailOrderBadgeClass" value="badge-pending-shipping" />
+                </c:when>
+                <c:when test="${order.orderStatus == 'cancelled' or order.orderStatus == 'rejected'}">
+                    <c:set var="detailOrderBadgeClass" value="badge-cancelled-rejected" />
+                </c:when>
+                <c:otherwise>
+                    <c:set var="detailOrderBadgeClass" value="badge-active" />
+                </c:otherwise>
+            </c:choose>
+
             <div class="toolbar">
                 <div>
-                    <h2 style="margin:0;">Đơn hàng: ${order.orderCode}</h2>
+                    <h2 style="margin:0;">Đơn hàng: <c:out value="${order.orderCode}"/></h2>
                     <small style="color:#6d5d53;">Ngày đặt: ${order.createdAt}</small>
                 </div>
                 <a href="${pageContext.request.contextPath}/admin/orders" class="btn btn-primary">Quay lại danh sách</a>
@@ -31,14 +43,17 @@
             <div class="panel-box">
                 <h3>Thông Tin Nhận Hàng &amp; Trạng Thái</h3>
                 <div class="form-grid" style="margin-bottom:14px;">
-                    <div><strong>Người nhận:</strong> ${order.recipientName}</div>
-                    <div><strong>Số điện thoại:</strong> ${order.recipientPhone}</div>
-                    <div><strong>Trạng thái đơn:</strong> <span class="badge badge-active">${order.orderStatus}</span></div>
-                    <div><strong>Thanh toán:</strong> <span class="badge badge-active">${order.paymentStatus}</span></div>
+                    <div><strong>Người nhận:</strong> <c:out value="${order.recipientName}"/></div>
+                    <div><strong>Số điện thoại:</strong> <c:out value="${order.recipientPhone}"/></div>
+                    <div><strong>Trạng thái đơn:</strong> <span class="badge ${detailOrderBadgeClass}">${order.orderStatus}</span></div>
+                    <div>
+                        <strong>Thanh toán:</strong>
+                        <span class="badge ${order.paymentStatus == 'paid' ? 'badge-active' : 'badge-low'}">${order.paymentStatus}</span>
+                    </div>
                 </div>
-                <div style="margin-bottom:10px;"><strong>Địa chỉ giao hàng:</strong> ${order.shippingAddress}</div>
+                <div style="margin-bottom:10px;"><strong>Địa chỉ giao hàng:</strong> <c:out value="${order.shippingAddress}"/></div>
                 <c:if test="${not empty order.note}">
-                    <div style="margin-bottom:14px;"><strong>Ghi chú:</strong> ${order.note}</div>
+                    <div style="margin-bottom:14px;"><strong>Ghi chú:</strong> <c:out value="${order.note}"/></div>
                 </c:if>
 
                 <form method="post" action="${pageContext.request.contextPath}/admin/orders" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
@@ -48,6 +63,8 @@
                         <option value="pending" ${order.orderStatus == 'pending' ? 'selected' : ''}>pending</option>
                         <option value="confirmed" ${order.orderStatus == 'confirmed' ? 'selected' : ''}>confirmed</option>
                         <option value="shipping" ${order.orderStatus == 'shipping' ? 'selected' : ''}>shipping</option>
+                        <option value="rejected" ${o.orderStatus == 'rejected' ? 'selected' : ''}>rejected</option>
+                        <option value="preparing" ${o.orderStatus == 'preparing' ? 'selected' : ''}>preparing</option>
                         <option value="completed" ${order.orderStatus == 'completed' ? 'selected' : ''}>completed</option>
                         <option value="cancelled" ${order.orderStatus == 'cancelled' ? 'selected' : ''}>cancelled</option>
                     </select>
@@ -84,9 +101,9 @@
                                 <c:forEach var="item" items="${orderItems}" varStatus="st">
                                     <tr>
                                         <td>${st.index + 1}</td>
-                                        <td><strong>${item.sku}</strong></td>
-                                        <td>${item.productName}</td>
-                                        <td>${item.variantName}</td>
+                                        <td><strong><c:out value="${item.sku}"/></strong></td>
+                                        <td><c:out value="${item.productName}"/></td>
+                                        <td><c:out value="${item.variantName}"/></td>
                                         <td><fmt:formatNumber value="${item.price}" type="number" groupingUsed="true" maxFractionDigits="0" /> VNĐ</td>
                                         <td>${item.quantity}</td>
                                         <td><strong><fmt:formatNumber value="${item.subtotal}" type="number" groupingUsed="true" maxFractionDigits="0" /> VNĐ</strong></td>
@@ -131,7 +148,7 @@
                                 <c:forEach var="p" items="${payments}" varStatus="st">
                                     <tr>
                                         <td>${st.index + 1}</td>
-                                        <td><strong>${p.paymentMethod}</strong></td>
+                                        <td><strong><c:out value="${p.paymentMethod}"/></strong></td>
                                         <td>${not empty p.transactionCode ? p.transactionCode : '-'}</td>
                                         <td><strong><fmt:formatNumber value="${p.amount}" type="number" groupingUsed="true" maxFractionDigits="0" /> VNĐ</strong></td>
                                         <td>

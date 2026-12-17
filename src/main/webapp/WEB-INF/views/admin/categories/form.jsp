@@ -1,6 +1,6 @@
-<%-- 
+<%--
     Document   : form
-    Created on : Dec 4, 2026, 7:59:05 PM
+    Created on : Dec 4, 2026, 7:59:05 PM
     Author     : Admin
 --%>
 
@@ -34,15 +34,29 @@
                         <input type="text" name="slug" value="<c:out value='${category.slug}'/>" placeholder="Slug">
 
                         <div style="display:flex; align-items:center; gap:10px;">
-                            <c:set var="editImgSrc" value="${category.image}" />
-                            <c:if test="${not empty editImgSrc and not editImgSrc.startsWith('http')}">
-                                <c:set var="editImgSrc" value="${pageContext.request.contextPath}${category.image}" />
+                            <c:set var="rawCatImg" value="${not empty category.image ? category.image : category.imageUrl}" />
+                            <c:set var="editImgSrc" value="" />
+                            <c:if test="${not empty rawCatImg}">
+                                <c:choose>
+                                    <c:when test="${rawCatImg.startsWith('http')}">
+                                        <c:set var="editImgSrc" value="${rawCatImg}" />
+                                    </c:when>
+                                    <c:when test="${not empty pageContext.request.contextPath and rawCatImg.startsWith(pageContext.request.contextPath)}">
+                                        <c:set var="editImgSrc" value="${rawCatImg}" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        <c:set var="normalizedPath" value="${rawCatImg.startsWith('/') ? rawCatImg : '/'.concat(rawCatImg)}" />
+                                        <c:set var="editImgSrc" value="${pageContext.request.contextPath}${normalizedPath}" />
+                                    </c:otherwise>
+                                </c:choose>
                             </c:if>
+
                             <img id="editCatPreview"
-                                 src="${not empty editImgSrc ? editImgSrc : ''}"
+                                 src="${editImgSrc}"
                                  alt="Ảnh danh mục"
-                                 style="${empty editImgSrc ? 'display:none;' : ''} width:44px; height:44px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8;">
-                            <input type="file" name="imageFile" accept="image/*" onchange="previewImg(this, 'editCatPreview')">
+                                 onerror="this.style.display='none';"
+                                 style="${empty editImgSrc ? 'display:none;' : ''} width:44px; height:44px; object-fit:cover; border-radius:6px; border:1px solid #d7ccc8; flex-shrink:0;">
+                            <input type="file" name="imageFile" accept="image/*" onchange="previewCatImg(this, 'editCatPreview')">
                         </div>
 
                         <select name="status">
@@ -64,6 +78,8 @@
         <script>
             function previewCatImg(input, previewId) {
                 const img = document.getElementById(previewId);
+                if (!img)
+                    return;
                 if (input.files && input.files[0]) {
                     const reader = new FileReader();
                     reader.onload = function (e) {
@@ -74,6 +90,5 @@
                 }
             }
         </script>
-
     </body>
 </html>

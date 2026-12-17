@@ -33,6 +33,8 @@
                             <option value="pending" ${order.orderStatus == 'pending' ? 'selected' : ''}>pending</option>
                             <option value="confirmed" ${order.orderStatus == 'confirmed' ? 'selected' : ''}>confirmed</option>
                             <option value="shipping" ${order.orderStatus == 'shipping' ? 'selected' : ''}>shipping</option>
+                            <option value="rejected" ${o.orderStatus == 'rejected' ? 'selected' : ''}>rejected</option>
+                            <option value="preparing" ${o.orderStatus == 'preparing' ? 'selected' : ''}>preparing</option>
                             <option value="completed" ${order.orderStatus == 'completed' ? 'selected' : ''}>completed</option>
                             <option value="cancelled" ${order.orderStatus == 'cancelled' ? 'selected' : ''}>cancelled</option>
                         </select>

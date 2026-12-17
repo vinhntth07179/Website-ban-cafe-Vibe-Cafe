@@ -18,6 +18,7 @@
         <jsp:include page="/WEB-INF/views/layout/admin-sidebar.jsp" />
         <div class="main-content">
             <jsp:include page="/WEB-INF/views/layout/admin-header.jsp" />
+            <jsp:include page="/WEB-INF/views/layout/admin-alert.jsp" />
 
             <div class="toolbar">
                 <form method="get" action="${pageContext.request.contextPath}/admin/attributes">
@@ -68,7 +69,9 @@
                             <td>
                                 <a class="btn btn-warning btn-sm"
                                    href="${pageContext.request.contextPath}/admin/attributes?action=edit&id=${a.id}">Sửa</a>
-                                <a class="btn btn-danger btn-sm" href="${pageContext.request.contextPath}/admin/attributes?action=delete&id=${a.id}">Xóa</a>
+                                <a class="btn btn-danger btn-sm"
+                                   href="${pageContext.request.contextPath}/admin/attributes?action=delete&id=${a.id}"
+                                   onclick="return confirm('Xóa thuộc tính này?');">Xóa</a>
                             </td>
                         </tr>
                     </c:forEach>
