@@ -124,6 +124,7 @@
                         <option value="BANKING" ${param.paymentMethod == 'BANKING' ? 'selected' : ''}>BANKING</option>
                         <option value="MOMO" ${param.paymentMethod == 'MOMO' ? 'selected' : ''}>MOMO</option>
                         <option value="VNPAY" ${param.paymentMethod == 'VNPAY' ? 'selected' : ''}>VNPAY</option>
+                        <option value="ZALOPAY" ${param.paymentMethod == 'VNPAY' ? 'selected' : ''}>VNPAY</option>
                     </select>
 
                     <button type="submit" class="btn btn-primary btn-sm">Lọc</button>
