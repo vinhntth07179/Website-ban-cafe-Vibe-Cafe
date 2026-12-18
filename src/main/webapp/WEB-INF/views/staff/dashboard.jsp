@@ -1,6 +1,6 @@
 <%-- 
     Document   : dashboard.jsp
-    Created on : Dec 9, 2026, 1:29:30 PM
+    Created on : Dec 9, 2026, 1:29:30 PM
     Author     : Admin
 --%>
 
@@ -30,7 +30,7 @@
 
             .main-content .staff-stats-grid {
                 display: grid !important;
-                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
                 gap: 18px !important;
                 margin-bottom: 24px !important;
             }
@@ -173,16 +173,12 @@
             <jsp:include page="/WEB-INF/views/layout/staff-header.jsp" />
 
             <h1 class="staff-heading">Khu Vực Nhân Viên</h1>
-            <p class="staff-subtitle">Theo dõi đơn hàng chờ xử lý và tình trạng tồn kho nhanh tại Vibe Cafe.</p>
+            <p class="staff-subtitle">Theo dõi đơn hàng chờ xử lý và sản phẩm khả dụng nhanh tại Vibe Cafe.</p>
 
             <div class="staff-stats-grid">
                 <div class="staff-stat-card">
                     <div class="staff-stat-label">Đơn Hàng Chờ Xử Lý (Pending)</div>
                     <div class="staff-stat-value text-orange">${not empty pendingOrdersCount ? pendingOrdersCount : 0}</div>
-                </div>
-                <div class="staff-stat-card">
-                    <div class="staff-stat-label">Tồn Kho Thấp (&le; 10)</div>
-                    <div class="staff-stat-value text-orange">${not empty lowStockCount ? lowStockCount : 0}</div>
                 </div>
                 <div class="staff-stat-card">
                     <div class="staff-stat-label">Sản Phẩm Khả Dụng</div>
@@ -286,9 +282,9 @@
 
             <jsp:include page="/WEB-INF/views/layout/staff-footer.jsp" />
         </div>
-        
+
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-        
+
         <script>
             (function () {
                 const statusCounts = {
@@ -410,6 +406,6 @@
                 }
             })();
         </script>
-        
+
     </body>
 </html>

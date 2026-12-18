@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Collections;
 
 @WebServlet(name = "StaffDashboardServlet", urlPatterns = {"/staff/dashboard"})
 public class StaffDashboardServlet extends HttpServlet {
@@ -19,20 +20,20 @@ public class StaffDashboardServlet extends HttpServlet {
         req.setCharacterEncoding("UTF-8");
         resp.setCharacterEncoding("UTF-8");
 
+        req.setAttribute("pageTitle", "Khu Vực Nhân Viên - Vibe Cafe");
+
         try {
-            int lowStockThreshold = 10;
             int pendingCount = dashboardDAO.countPendingOrders();
-            int lowStockCount = dashboardDAO.countLowStock(lowStockThreshold);
+            int activeProductsCount = dashboardDAO.countActiveProducts();
 
-            req.setAttribute("pageTitle", "Khu Vực Nhân Viên - Vibe Cafe");
             req.setAttribute("pendingOrdersCount", pendingCount);
-            req.setAttribute("lowStockCount", lowStockCount);
+            req.setAttribute("activeProductsCount", activeProductsCount);
             req.setAttribute("recentOrders", dashboardDAO.getRecentOrders(10));
-
-            if (lowStockCount > 0) {
-                AlertHelper.setError(req, "Cảnh báo: có " + lowStockCount + " mặt hàng sắp hết tồn kho (dưới " + lowStockThreshold + ").");
-            }
         } catch (Exception e) {
+            e.printStackTrace();
+            req.setAttribute("pendingOrdersCount", 0);
+            req.setAttribute("activeProductsCount", 0);
+            req.setAttribute("recentOrders", Collections.emptyList());
             AlertHelper.setError(req, "Không thể tải đầy đủ dữ liệu tổng quan khu vực nhân viên.");
         }
 
